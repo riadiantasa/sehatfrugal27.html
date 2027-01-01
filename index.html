@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Meal Prep 2027</title>
+</head>
+<body style="font-family: sans-serif; padding: 24px; max-width: 600px; margin: auto;">
+  <h1>Tes Koneksi Engine Meal Prep</h1>
+  <div id="hasil">Memuat kalkulator...</div>
+
+  <script type="module">
+    import { calculateNutritionTargets, formatRupiah } from "./engine.js";
+
+    const data = calculateNutritionTargets({
+      sex: "male",
+      ageYears: 35,
+      heightCm: 170,
+      currentWeightKg: 127,
+      activityFactor: 1.2,
+      safeDeficitKcal: 600,
+    });
+
+    document.getElementById("hasil").innerHTML = `
+      <p><b>Target Kalori:</b> ${data.dailyTargetKcal} kkal/hari (x${data.scalingMultiplier})</p>
+      <p><b>Sarapan:</b> ${data.slotKcalBreakdown.sarapan} kkal</p>
+      <p><b>Makan Siang:</b> ${data.slotKcalBreakdown.makan_siang} kkal</p>
+      <p><b>Camilan Sore:</b> ${data.slotKcalBreakdown.camilan_sore} kkal</p>
+      <p><b>Makan Malam:</b> ${data.slotKcalBreakdown.makan_malam} kkal</p>
+      <p><b>Tes Format Rupiah:</b> ${formatRupiah(1649200)}</p>
+    `;
+  </script>
+</body>
+</html>
