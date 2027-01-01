@@ -5,6 +5,14 @@
   <!-- Viewport adaptif untuk WebView ponsel dan tablet tanpa zoom yang mengganggu -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Monitoring Meal Prep & Frugal 2027 — Saraf Kejepit, Gula Darah & Asam Urat</title>
+  <meta name="theme-color" content="#1B5E52" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MealPrep 2027" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231B5E52'/%3E%3Cpath d='M96 144c30 0 54-20 54-46H42c0 26 24 46 54 46Z' fill='none' stroke='%23fff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M62 98c0-20 14-34 34-34s34 14 34 34' fill='none' stroke='%23fff' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M96 64V40' stroke='%23fff' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231B5E52'/%3E%3Cpath d='M96 144c30 0 54-20 54-46H42c0 26 24 46 54 46Z' fill='none' stroke='%23fff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M62 98c0-20 14-34 34-34s34 14 34 34' fill='none' stroke='%23fff' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M96 64V40' stroke='%23fff' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
 
   <!-- Font Inter untuk keterbacaan optimal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -102,6 +110,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .tab-fade { animation: fadeIn 0.2s ease-out forwards; }
+    body.data-saver *, body.data-saver *::before, body.data-saver *::after { animation: none !important; transition: none !important; }
 
     /* Optimasi cetak laporan untuk dibawa ke dokter */
     @media print {
@@ -113,6 +122,370 @@
   </style>
 </head>
 <body class="bg-[#F4F8F7] dark:bg-slate-950 text-[#1F2A28] dark:text-slate-100 min-h-screen overflow-x-hidden transition-colors duration-200">
+
+
+  <!-- ========================================================================= -->
+  <!--                     HALAMAN AWAL (HOMEPAGE / LANDING)                     -->
+  <!-- ========================================================================= -->
+  <div id="landingView" class="min-h-screen flex flex-col bg-gradient-to-b from-[#EEF5F3] via-[#F6FAF9] to-white dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+    <!-- Top Navbar Landing -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-brand-rule/50 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-brand-teal text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20c4.5 0 8-3 8-7H4c0 4 3.5 7 8 7Z"/>
+              <path d="M7 13c0-3 2-5 5-5s5 2 5 5"/>
+              <path d="M12 8V4"/>
+              <path d="M12 5c1.5-2 4-2 4 0-1.5 1-3 1-4 0Z"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm text-brand-teal dark:text-emerald-400 leading-tight truncate">Meal Prep &amp; Frugal 2027</div>
+            <div class="text-[10px] text-[#526360] dark:text-slate-400 truncate">Nutrisi · Tubuh · Keuangan</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleTheme()" class="p-2 rounded-xl bg-brand-mint dark:bg-slate-800 text-brand-teal dark:text-emerald-400 hover:bg-brand-rule/40 transition" title="Ganti Tema" aria-label="Ganti Tema">
+            <span id="landingThemeIcon"></span>
+          </button>
+          <button onclick="openAuthView('login')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-brand-teal dark:text-emerald-300 border border-brand-rule dark:border-slate-700 hover:bg-brand-mint dark:hover:bg-slate-800 transition">Masuk</button>
+          <button onclick="openAuthView('register')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-teal hover:bg-brand-tealDark text-white shadow-sm transition">Daftar</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1">
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 lg:pt-16 lg:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-[11px] font-bold text-brand-teal dark:text-emerald-300 shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Kalender Menu 365 Hari 2027 + Ramadan 1448 H
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.15] text-[#1F2A28] dark:text-white">
+              Kendalikan <span class="text-brand-teal dark:text-emerald-400">Saraf Kejepit, Gula Darah &amp; Asam Urat</span> — Lebih Sehat &amp; Lebih Hemat.
+            </h1>
+            <p class="text-sm sm:text-base text-[#526360] dark:text-slate-300 leading-relaxed max-w-2xl">
+              Asisten harian 3-in-1 yang menyatukan meal prep rendah purin &amp; indeks glikemik, kalkulator kalori dinamis <em>Mifflin-St Jeor</em>, ergonomi dapur ramah HNP, hingga perencanaan belanja <em>Smart Rounding</em> yang ramah kantong.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="openAuthView('register')" class="px-5 py-3 rounded-2xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                <span>Mulai &amp; Verifikasi Data</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button onclick="openAuthView('login')" class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-brand-rule dark:border-slate-700 text-brand-teal dark:text-emerald-300 font-bold text-sm hover:bg-brand-mint dark:hover:bg-slate-700 transition">
+                Sudah Punya Akun
+              </button>
+              <button onclick="openInstallModal()" class="px-4 py-2.5 rounded-2xl bg-brand-mint dark:bg-slate-800 border border-brand-sage/40 text-brand-teal dark:text-emerald-300 font-bold text-xs hover:bg-brand-rule/30 transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                <span>Pasang di Layar HP</span>
+              </button>
+              <button onclick="enterDemoMode()" class="px-3 py-2 text-xs font-semibold text-[#526360] dark:text-slate-400 hover:text-brand-teal dark:hover:text-emerald-300 underline underline-offset-4 transition">
+                Coba Demo Cepat →
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-xs text-[#526360] dark:text-slate-400">
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg>100% lokal di perangkat</span>
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg>Backup JSON &amp; CSV</span>
+              <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg>Ramah ponsel &amp; tablet</span>
+            </div>
+          </div>
+
+          <!-- Hero Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-brand-rule/70 dark:border-slate-800 shadow-xl space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-brand-sage dark:text-emerald-400">Pratinjau Kalkulator</div>
+                  <div class="font-extrabold text-base text-[#1F2A28] dark:text-white">Simulasi Profil Referensi</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-brand-mint dark:bg-emerald-950 text-brand-teal dark:text-emerald-300 text-[10px] font-extrabold">×1,33</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-2xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/40 dark:border-slate-700">
+                  <div class="text-[10px] font-semibold text-[#526360] dark:text-slate-400">Profil Contoh</div>
+                  <div class="text-base font-extrabold tabular-nums mt-0.5">127 kg · 170 cm</div>
+                  <div class="text-[10px] text-[#526360] dark:text-slate-400">Usia 35 · Defisit 600</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-brand-teal text-white">
+                  <div class="text-[10px] font-semibold text-white/80">Target Kalori</div>
+                  <div class="text-base font-extrabold tabular-nums mt-0.5">1.995 kkal/hr</div>
+                  <div class="text-[10px] text-emerald-200">Protein ±111 g/hr</div>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-bold text-[#1F2A28] dark:text-slate-200">Distribusi 4 Slot Makan (Rasio Acuan)</div>
+                <div class="grid grid-cols-4 gap-1.5 text-center">
+                  <div class="p-2 rounded-xl bg-brand-mint/70 dark:bg-slate-800"><div class="text-[9px] text-[#526360] dark:text-slate-400">Sarapan</div><div class="text-xs font-extrabold tabular-nums text-brand-teal dark:text-emerald-300">461</div></div>
+                  <div class="p-2 rounded-xl bg-brand-mint/70 dark:bg-slate-800"><div class="text-[9px] text-[#526360] dark:text-slate-400">Siang</div><div class="text-xs font-extrabold tabular-nums text-brand-teal dark:text-emerald-300">674</div></div>
+                  <div class="p-2 rounded-xl bg-brand-mint/70 dark:bg-slate-800"><div class="text-[9px] text-[#526360] dark:text-slate-400">Camilan</div><div class="text-xs font-extrabold tabular-nums text-brand-teal dark:text-emerald-300">227</div></div>
+                  <div class="p-2 rounded-xl bg-brand-mint/70 dark:bg-slate-800"><div class="text-[9px] text-[#526360] dark:text-slate-400">Malam</div><div class="text-xs font-extrabold tabular-nums text-brand-teal dark:text-emerald-300">633</div></div>
+                </div>
+              </div>
+              <div class="p-3 rounded-2xl bg-amberwarm-soft dark:bg-amber-950/40 border border-amberwarm/30 flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-amberwarm dark:text-amber-300">Proyeksi Hemat 127 → 90 kg</span>
+                <span class="font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400">~Rp367 rb/bln</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Pilar Utama -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-brand-rule/60 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-brand-mint dark:bg-emerald-950 text-brand-teal dark:text-emerald-400 flex items-center justify-center font-extrabold">1</div>
+            <h3 class="font-extrabold text-base text-[#1F2A28] dark:text-white">Meal Prep &amp; Nutrisi Terukur</h3>
+            <p class="text-xs text-[#526360] dark:text-slate-400 leading-relaxed">365 hari menu bahan lokal Indonesia, mode Ramadan 1448 H (hidrasi 2-4-2), kalkulator <em>Mifflin-St Jeor</em> otomatis, dan pemicu kalibrasi ulang tiap turun 8 kg.</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-brand-rule/60 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-amberwarm-soft dark:bg-amber-950 text-amberwarm dark:text-amber-300 flex items-center justify-center font-extrabold">2</div>
+            <h3 class="font-extrabold text-base text-[#1F2A28] dark:text-white">Aman Saraf Kejepit &amp; Sendi</h3>
+            <p class="text-xs text-[#526360] dark:text-slate-400 leading-relaxed">Slider nyeri HNP dengan batas aman ≤3/10, mode proteksi asam urat akut, timer peregangan dapur 20 menit, grafik lab triwulanan, serta modal tanda bahaya medis.</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-brand-rule/60 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-extrabold">3</div>
+            <h3 class="font-extrabold text-base text-[#1F2A28] dark:text-white">Frugal Living Terencana</h3>
+            <p class="text-xs text-[#526360] dark:text-slate-400 leading-relaxed">Daftar belanja <em>Smart Rounding</em> (pembulatan kemasan pasar), pengurang stok kulkas, selisih harga estimasi vs aktual, amplop bulanan, dan proyeksi <em>Cost-to-Weight</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alur 3 Langkah -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-brand-rule/60 dark:border-slate-800 shadow-sm">
+          <div class="text-center max-w-xl mx-auto mb-5">
+            <h2 class="font-extrabold text-lg sm:text-xl text-brand-teal dark:text-emerald-400">Mulai dalam 3 Langkah Cepat</h2>
+            <p class="text-xs text-[#526360] dark:text-slate-400 mt-1">Alur login &amp; verifikasi data berjalan langsung di perangkat Anda tanpa perlu server tambahan.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-brand-tint dark:bg-slate-800/60 border border-brand-rule/40 dark:border-slate-700">
+              <div class="font-extrabold text-brand-teal dark:text-emerald-400 mb-1">Langkah 1 · Daftar &amp; OTP</div>
+              <p class="text-[#526360] dark:text-slate-300 leading-relaxed">Masukkan nama, email/WhatsApp, dan PIN lokal lalu konfirmasi kode OTP 6 digit (simulasi tampil langsung di layar).</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-tint dark:bg-slate-800/60 border border-brand-rule/40 dark:border-slate-700">
+              <div class="font-extrabold text-brand-teal dark:text-emerald-400 mb-1">Langkah 2 · Verifikasi Data</div>
+              <p class="text-[#526360] dark:text-slate-300 leading-relaxed">Validasi berat, tinggi, usia, aktivitas, defisit aman, dan kondisi fokus kesehatan Anda sebelum masuk dashboard.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-brand-tint dark:bg-slate-800/60 border border-brand-rule/40 dark:border-slate-700">
+              <div class="font-extrabold text-brand-teal dark:text-emerald-400 mb-1">Langkah 3 · Pantau &amp; Hemat</div>
+              <p class="text-[#526360] dark:text-slate-300 leading-relaxed">Ceklis menu harian, hidrasi, nyeri HNP, serta belanja mingguan terskala otomatis sesuai perkembangan berat badan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-brand-rule/50 dark:border-slate-800 py-5 px-4 text-center text-[11px] text-[#526360] dark:text-slate-400">
+      <p>Alat bantu edukasi gizi &amp; monitoring mandiri — <strong>bukan pengganti</strong> diagnosis atau pengawasan dokter spesialis / ahli gizi. Harga bahan bersifat estimasi ilustratif dan dapat diubah.</p>
+    </footer>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!--                  HALAMAN LOGIN, DAFTAR & VERIFIKASI OTP                   -->
+  <!-- ========================================================================= -->
+  <div id="authView" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-[#EEF5F3] to-[#F6FAF9] dark:from-slate-950 dark:to-slate-900">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-brand-rule/70 dark:border-slate-800 shadow-xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="showScreen('landing')" class="text-xs font-semibold text-[#526360] dark:text-slate-400 hover:text-brand-teal flex items-center gap-1">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          Beranda
+        </button>
+        <span class="px-2 py-0.5 rounded-full bg-brand-mint dark:bg-slate-800 text-[10px] font-bold text-brand-teal dark:text-emerald-300">Auth Lokal Aman</span>
+      </div>
+
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-teal text-white flex items-center justify-center shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20c4.5 0 8-3 8-7H4c0 4 3.5 7 8 7Z"/><path d="M7 13c0-3 2-5 5-5s5 2 5 5"/><path d="M12 8V4"/></svg>
+        </div>
+        <h2 id="authHeading" class="font-extrabold text-xl text-[#1F2A28] dark:text-white pt-1">Masuk ke Akun Anda</h2>
+        <p id="authSubheading" class="text-xs text-[#526360] dark:text-slate-400">Akses monitoring 365 hari, grafik, dan smart belanja Anda.</p>
+      </div>
+
+      <!-- Mode Switcher (Masuk / Daftar) -->
+      <div id="authModeTabs" class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700 text-xs font-bold">
+        <button id="authTabLogin" onclick="setAuthMode('login')" class="py-2 rounded-xl transition bg-brand-teal text-white shadow-xs">Masuk</button>
+        <button id="authTabRegister" onclick="setAuthMode('register')" class="py-2 rounded-xl transition text-[#526360] dark:text-slate-300">Daftar Baru</button>
+      </div>
+
+      <!-- Error Inline Box -->
+      <div id="authError" class="hidden p-3 rounded-xl bg-redmuted-soft dark:bg-red-950/50 border border-redmuted/30 text-xs font-semibold text-redmuted dark:text-red-300"></div>
+
+      <!-- Form Masuk -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1" for="loginId">Email atau No. WhatsApp</label>
+          <input id="loginId" type="text" required placeholder="contoh@email.com atau 0812..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1" for="loginPin">PIN / Password Lokal</label>
+          <input id="loginPin" type="password" required minlength="4" placeholder="Minimal 4 karakter" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-sm shadow-sm transition">Masuk Sekarang</button>
+        <div class="relative flex items-center justify-center py-1">
+          <div class="border-t border-brand-rule/50 dark:border-slate-800 w-full"></div>
+          <span class="px-2 bg-white dark:bg-slate-900 text-[10px] text-[#526360] dark:text-slate-400 shrink-0">atau</span>
+          <div class="border-t border-brand-rule/50 dark:border-slate-800 w-full"></div>
+        </div>
+        <button type="button" onclick="enterDemoMode()" class="w-full py-2.5 rounded-xl bg-brand-mint dark:bg-slate-800 text-brand-teal dark:text-emerald-300 font-bold text-xs border border-brand-rule/50 dark:border-slate-700 hover:bg-brand-rule/30 transition">Masuk Demo Cepat (127 kg • 170 cm)</button>
+      </form>
+
+      <!-- Form Daftar Baru -->
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1" for="regName">Nama Panggilan / Lengkap</label>
+          <input id="regName" type="text" required placeholder="Mis. Riadi" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1" for="regId">Email atau No. WhatsApp</label>
+          <input id="regId" type="text" required placeholder="contoh@email.com atau 0812..." class="w-full px-3.5 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1" for="regPin">Buat PIN / Password (min. 4 karakter)</label>
+          <input id="regPin" type="password" required minlength="4" placeholder="Contoh: 123456" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-sm shadow-sm transition">Kirim Kode Verifikasi (Simulasi OTP)</button>
+        <p class="text-[10px] text-center text-[#526360] dark:text-slate-400">Karena aplikasi berjalan lokal tanpa server, kode OTP simulasi akan tampil langsung di layar untuk verifikasi akun Anda.</p>
+      </form>
+
+      <!-- Step Verifikasi OTP (Simulasi 6 Digit) -->
+      <div id="otpStep" class="hidden space-y-4">
+        <div class="p-3.5 rounded-2xl bg-brand-mint/80 dark:bg-emerald-950/45 border border-brand-sage/40 text-xs text-[#1F2A28] dark:text-emerald-100 space-y-1">
+          <div class="font-bold text-brand-teal dark:text-emerald-300">Kode Verifikasi Simulasi Terkirim</div>
+          <p>Untuk <strong id="otpTargetLabel">-</strong>. Masukkan kode 6 digit berikut:</p>
+          <div class="flex items-center justify-between pt-1">
+            <span id="otpCodePreview" class="text-lg font-extrabold tracking-[0.25em] tabular-nums text-brand-teal dark:text-emerald-300">000000</span>
+            <button type="button" onclick="autoFillOtp()" class="px-2.5 py-1 rounded-lg bg-brand-teal text-white text-[10px] font-bold">Isi Otomatis</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1" for="otpInput">Masukkan Kode OTP 6 Digit</label>
+          <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="w-full px-3.5 py-3 text-center text-lg font-extrabold tracking-[0.35em] tabular-nums rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <button type="button" onclick="verifyOtpSubmit()" class="w-full py-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-sm shadow-sm transition">Verifikasi &amp; Lanjut Cek Data</button>
+        <div class="flex items-center justify-between text-xs">
+          <button type="button" onclick="resendOtp()" class="font-semibold text-brand-teal dark:text-emerald-400 hover:underline">Kirim ulang kode</button>
+          <button type="button" onclick="setAuthMode('register')" class="text-[#526360] dark:text-slate-400 hover:underline">Ganti email/HP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!--                HALAMAN VERIFIKASI DATA DIRI & TARGET (2 STEP)             -->
+  <!-- ========================================================================= -->
+  <div id="verifyView" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-b from-[#EEF5F3] to-[#F6FAF9] dark:from-slate-950 dark:to-slate-900">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-brand-rule/70 dark:border-slate-800 shadow-xl p-5 sm:p-7 space-y-5">
+      <!-- Header & Progress Stepper -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-brand-mint dark:bg-emerald-950 text-[10px] font-extrabold text-brand-teal dark:text-emerald-300">Onboarding &amp; Verifikasi Data</span>
+          <span id="verifyStepLabel" class="text-xs font-bold text-[#526360] dark:text-slate-400">Langkah 1 dari 2</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-brand-mint dark:bg-slate-800 overflow-hidden">
+          <div id="verifyProgressBar" class="h-full rounded-full bg-brand-teal transition-all duration-300" style="width:50%"></div>
+        </div>
+      </div>
+
+      <!-- Konten Step 1: Input & Validasi Data Profil -->
+      <div id="verifyStep1" class="space-y-4">
+        <div>
+          <h2 class="font-extrabold text-xl text-[#1F2A28] dark:text-white">Verifikasi Data Fisik &amp; Fokus Kesehatan</h2>
+          <p class="text-xs text-[#526360] dark:text-slate-400 mt-0.5">Pastikan angka sudah sesuai agar kalkulator kalori, rasio makan, dan belanja <em>Smart Rounding</em> akurat.</p>
+        </div>
+
+        <div id="verifyError" class="hidden p-3 rounded-xl bg-redmuted-soft dark:bg-red-950/50 border border-redmuted/30 text-xs font-semibold text-redmuted dark:text-red-300"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vName">Nama Panggilan</label>
+            <input id="vName" type="text" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vGender">Jenis Kelamin (Acuan Asam Urat)</label>
+            <select id="vGender" onchange="updateVerifyPreview()" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm">
+              <option value="L">Laki-laki (AU ≤ 7,0 mg/dL)</option>
+              <option value="P">Perempuan (AU ≤ 6,0 mg/dL)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vAge">Usia (tahun)</label>
+            <input id="vAge" type="number" min="18" max="95" oninput="updateVerifyPreview()" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vHeight">Tinggi Badan (cm)</label>
+            <input id="vHeight" type="number" min="120" max="220" oninput="updateVerifyPreview()" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vStartW">Berat Badan Saat Ini (kg)</label>
+            <input id="vStartW" type="number" step="0.1" min="40" max="250" oninput="updateVerifyPreview()" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vTargetW">Target Berat Badan (kg)</label>
+            <input id="vTargetW" type="number" step="0.1" min="40" max="200" oninput="updateVerifyPreview()" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vActivity">Aktivitas Harian</label>
+            <select id="vActivity" onchange="updateVerifyPreview()" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm">
+              <option value="1.2">1,2 — Sedentari (duduk dominan)</option>
+              <option value="1.375">1,375 — Olahraga ringan 1–3x/mgg</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-[#526360] dark:text-slate-400 mb-1" for="vDeficit">Defisit Kalori Aman (kkal/hr)</label>
+            <input id="vDeficit" type="number" step="50" min="0" max="1200" oninput="updateVerifyPreview()" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm tabular-nums" />
+          </div>
+        </div>
+
+        <!-- Fokus Kondisi (Berbasis Literatur Komorbiditas Obesitas: Kemenkes RI PNPK 2025, CDC, StatPearls) -->
+        <div class="p-3.5 rounded-2xl bg-brand-tint dark:bg-slate-800/60 border border-brand-rule/50 dark:border-slate-700 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-xs font-bold text-[#1F2A28] dark:text-slate-200">Fokus Pemantauan Utama (Komorbiditas Obesitas)</div>
+            <span class="text-[10px] text-[#526360] dark:text-slate-400">Ref: PNPK Kemenkes RI 2025 · CDC</span>
+          </div>
+          <div id="verifyFocusContainer" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Live Mini Preview -->
+        <div id="verifyLivePreview" class="p-3.5 rounded-2xl bg-brand-mint/70 dark:bg-emerald-950/40 border border-brand-sage/40 text-xs flex flex-wrap items-center justify-between gap-2"></div>
+
+        <div class="flex justify-between gap-2 pt-1">
+          <button type="button" onclick="logoutToLanding()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#526360] dark:text-slate-300 text-xs font-bold">Batal</button>
+          <button type="button" onclick="goVerifyStep2()" class="px-5 py-2.5 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-bold shadow-sm transition">Lanjut Konfirmasi Data →</button>
+        </div>
+      </div>
+
+      <!-- Konten Step 2: Konfirmasi Kalkulasi & Disclaimer Medis -->
+      <div id="verifyStep2" class="hidden space-y-4">
+        <div>
+          <h2 class="font-extrabold text-xl text-[#1F2A28] dark:text-white">Konfirmasi Ringkasan &amp; Persetujuan</h2>
+          <p class="text-xs text-[#526360] dark:text-slate-400 mt-0.5">Berikut hasil perhitungan otomatis dari data yang telah Anda verifikasi.</p>
+        </div>
+
+        <div id="verifySummaryCard" class="space-y-3"></div>
+
+        <label class="flex items-start gap-2.5 p-3.5 rounded-2xl bg-amberwarm-soft dark:bg-amber-950/35 border border-amberwarm/35 text-xs text-[#1F2A28] dark:text-amber-100 cursor-pointer">
+          <input id="verifyConsentCheck" type="checkbox" class="mt-0.5 accent-brand-teal shrink-0" />
+          <span class="leading-relaxed">Saya menyatakan data di atas sudah benar dan memahami bahwa aplikasi ini adalah <strong>alat bantu edukasi &amp; monitoring mandiri</strong>, bukan pengganti diagnosis/resep dokter spesialis maupun ahli gizi. Data disimpan lokal di perangkat saya.</span>
+        </label>
+
+        <div id="verifyStep2Error" class="hidden p-2.5 rounded-xl bg-redmuted-soft dark:bg-red-950/50 border border-redmuted/30 text-xs font-semibold text-redmuted dark:text-red-300"></div>
+
+        <div class="flex justify-between gap-2 pt-1">
+          <button type="button" onclick="goVerifyStep1()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#526360] dark:text-slate-300 text-xs font-bold">← Ubah Data</button>
+          <button type="button" onclick="completeVerificationAndEnter()" class="px-5 py-2.5 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-sm font-bold shadow-sm transition">Konfirmasi &amp; Masuk Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!--                     APLIKASI UTAMA (APP SHELL)                            -->
+  <!-- ========================================================================= -->
+  <div id="appShell" class="hidden">
 
   <!-- Container Aplikasi Responsif: Sidebar Desktop + Bottom Nav Mobile WebView -->
   <div class="flex min-h-screen w-full max-w-7xl mx-auto">
@@ -144,6 +517,10 @@
         <button onclick="openRedFlagModal()" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-redmuted-soft dark:bg-red-950/50 text-redmuted dark:text-red-300 border border-redmuted/25 text-xs font-semibold hover:bg-red-100/70 dark:hover:bg-red-900/40 transition">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
           <span>Cek Tanda Bahaya</span>
+        </button>
+        <button onclick="logoutToLanding()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-brand-tint dark:bg-slate-800 text-[#526360] dark:text-slate-300 border border-brand-rule/60 dark:border-slate-700 text-xs font-semibold hover:text-brand-teal hover:bg-brand-mint dark:hover:bg-slate-700 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>Keluar / Beranda</span>
         </button>
         <div class="flex items-center justify-between px-2 py-1 text-[11px] text-[#526360] dark:text-slate-400">
           <span id="sidebarStorageBadge">Tersimpan otomatis</span>
@@ -209,6 +586,8 @@
   <nav id="mobileNav" class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-brand-rule/70 dark:border-slate-800 safe-nav-pb shadow-[0_-4px_16px_rgba(0,0,0,0.04)]" aria-label="Navigasi Bawah">
     <div class="grid grid-cols-5 h-16 max-w-lg mx-auto px-1" id="mobileNavInner"></div>
   </nav>
+
+  </div> <!-- end #appShell -->
 
   <!-- Toast Notification (Pengganti alert) -->
   <div id="toast" class="no-print hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#1F2A28] dark:bg-emerald-700 text-white text-xs sm:text-sm font-medium shadow-lg max-w-[92vw] text-center toast-anim"></div>
@@ -320,6 +699,65 @@
       calculateBmrMifflin({ sex, weightKg, heightCm, ageYears }) {
         const base = 10 * Number(weightKg) + 6.25 * Number(heightCm) - 5 * Number(ageYears);
         return sex === 'female' ? base - 161 : base + 5;
+      },
+
+      // Rekomendasi defisit kalori opsional berbasis berat badan, IMT Asia (Kemenkes RI PNPK 2025), AHA/ACC/TOS & CDC/NHS
+      recommendDeficitByWeight({ sex = 'male', weightKg = 127, heightCm = 170, ageYears = 35, activityFactor = 1.2 }) {
+        const w = Math.max(35, Number(weightKg || 70));
+        const hM = Math.max(1.2, Number(heightCm || 170) / 100);
+        const bmi = Number((w / (hM * hM)).toFixed(1));
+        const floorKcal = sex === 'female' ? 1200 : 1500; // AHA/ACC/TOS Grade A safety band
+        const bmr = this.calculateBmrMifflin({ sex, weightKg: w, heightCm: hM * 100, ageYears: Math.max(15, Number(ageYears || 35)) });
+        const tdee = bmr * Number(activityFactor || 1.2);
+        const maxAllowedDeficitByFloor = Math.max(0, Math.round((tdee - floorKcal) / 50) * 50);
+
+        let tierLabel = 'Defisit Standar Klinis';
+        let baseRec = 500;
+        let rangeText = '500 kkal/hr';
+        let rationale = 'Mengikuti PNPK Obesitas Dewasa Kemenkes RI 2025 (kurangi ±500 kkal/hr; laju 0,5–1 kg/mgg).';
+
+        if (bmi < 23) {
+          tierLabel = 'Rekomposisi / Ringan';
+          baseRec = 250;
+          rangeText = '0–250 kkal/hr';
+          rationale = 'IMT sudah di rentang normal Asia (<23); defisit ringan menjaga massa otot.';
+        } else if (bmi < 25) {
+          tierLabel = 'Defisit Ringan-Moderat';
+          baseRec = 400;
+          rangeText = '300–500 kkal/hr';
+          rationale = 'Overweight Asia (IMT 23–24,9); penurunan bertahap lebih mudah dipertahankan.';
+        } else if (bmi < 30) {
+          tierLabel = 'Defisit Standar Klinis';
+          baseRec = 500;
+          rangeText = '500 kkal/hr';
+          rationale = 'Obesitas I Asia (IMT 25–29,9); sesuai anjuran PNPK Kemenkes RI 2025 (±500 kkal/hr).';
+        } else if (bmi < 35) {
+          tierLabel = 'Defisit Moderat';
+          baseRec = 600;
+          rangeText = '500–750 kkal/hr';
+          rationale = 'Obesitas II Asia (IMT 30–34,9); sejalan dengan AHA/ACC/TOS & ADA (500–750 kkal/hr).';
+        } else {
+          // ~0.65% BB/minggu (tengah rentang aman CDC/NHS 0.5-1% BB/mgg), dibatasi maks 750 kkal/hr tanpa pengawasan klinis
+          const pctBased = Math.round(((w * 0.0065) * 7700) / 7 / 50) * 50;
+          baseRec = Math.max(500, Math.min(750, pctBased));
+          tierLabel = 'Defisit Moderat Maks. Mandiri';
+          rangeText = '500–750 kkal/hr (750–1.000 dgn dokter)';
+          rationale = 'BB lebih tinggi memungkinkan laju 0,5–1% BB/mgg, dibatasi 750 kkal/hr untuk keamanan asam urat & otot.';
+        }
+
+        const recommendedDeficit = Math.min(baseRec, maxAllowedDeficitByFloor);
+        const safeWeeklyLossKg = Number(((recommendedDeficit * 7) / 7700).toFixed(2));
+        return {
+          bmi,
+          tierLabel,
+          recommendedDeficit,
+          rangeText,
+          floorKcal,
+          maxAllowedDeficitByFloor,
+          safeWeeklyLossKg,
+          rationale,
+          sourceLabel: 'Ref: PNPK Kemenkes RI 2025 · AHA/ACC/TOS · CDC'
+        };
       },
 
       calculateNutritionTargets(profile, ramadanMode = false) {
@@ -462,6 +900,25 @@
      * 1. KONSTANTA & DATA LENGKAP 365 HARI DARI BUKU PANDUAN MEAL PREP 2027
      * ------------------------------------------------------------------------- */
     const STORAGE_KEY = 'meal_prep_monitor_2027_v1';
+    const APP_VERSION = '2.2-lite';
+
+    // Katalog Fokus Pemantauan Komorbiditas Obesitas (Ref: PNPK Obesitas Dewasa Kemenkes RI 2025, CDC, StatPearls)
+    const OBESITY_FOCUS_CATALOG = [
+      { id: 'hnp', cat: 'Sendi, Tulang & Saraf', label: 'Saraf Kejepit / Nyeri Punggung Bawah (HNP)', tip: 'Pantau skala nyeri ≤3/10 & ergonomi dapur' },
+      { id: 'osteoarthritis', cat: 'Sendi, Tulang & Saraf', label: 'Osteoarthritis (Nyeri Sendi Lutut/Panggul)', tip: 'Utamakan jalan santai low-impact & kurangi beban sendi' },
+      { id: 'plantar_fasciitis', cat: 'Sendi, Tulang & Saraf', label: 'Plantar Fasciitis (Nyeri Tumit)', tip: 'Pilih alas kaki empuk saat berdiri lama/jalan' },
+      { id: 'diabetes', cat: 'Metabolik & Hati', label: 'Diabetes Melitus Tipe 2 / Pradiabetes', tip: 'Pantau GDP <100, HbA1c <5,7%, & urutan makan 4P' },
+      { id: 'gout', cat: 'Metabolik & Hati', label: 'Asam Urat / Gout (Hiperurisemia)', tip: 'Hindari jeroan/melinjo/fruktosa & cukup hidrasi' },
+      { id: 'dyslipidemia', cat: 'Metabolik & Hati', label: 'Dislipidemia (Kolesterol / Trigliserida)', tip: 'Pantau Kolesterol <200, LDL <100, TG <150 mg/dL' },
+      { id: 'masld', cat: 'Metabolik & Hati', label: 'Perlemakan Hati (MASLD / NAFLD)', tip: 'Batasi gula cair & gorengan; turun BB bertahap' },
+      { id: 'hypertension', cat: 'Kardiovaskular & Napas', label: 'Hipertensi (Tekanan Darah Tinggi)', tip: 'Pantau tensi <120/80 mmHg & batasi natrium' },
+      { id: 'chd_stroke', cat: 'Kardiovaskular & Napas', label: 'Risiko Jantung Koroner & Stroke', tip: 'Evaluasi rutin profil lipid & lingkar perut' },
+      { id: 'sleep_apnea', cat: 'Kardiovaskular & Napas', label: 'Obstructive Sleep Apnea (OSA)', tip: 'Perhatikan dengkuran berat, henti napas & kantuk siang' },
+      { id: 'ckd', cat: 'Ginjal, Cerna & Lainnya', label: 'Risiko Penyakit Ginjal Kronis (CKD)', tip: 'Konfirmasi batas cairan & protein ke dokter Anda' },
+      { id: 'gerd_gall', cat: 'Ginjal, Cerna & Lainnya', label: 'GERD / Gangguan Pencernaan / Batu Empedu', tip: 'Makan malam ≥3 jam sblm tidur & hindari lemak berlebih' },
+      { id: 'mental_health', cat: 'Ginjal, Cerna & Lainnya', label: 'Kesehatan Mental (Stres / Cemas / Tidur)', tip: 'Catat pola makan emosional & jaga durasi tidur' }
+    ];
+
     const DAYS_ID = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
     const DAYS_FULL_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const MONTHS_ID = [
@@ -469,6 +926,203 @@
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
     const MONTHS_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+
+    // Bank Rekomendasi Pengganti Cepat per Slot (Aman Gula Darah, HNP & Rendah Purin)
+    const SAFE_MEAL_SWAPS = {
+      sarapan: [
+        { text: 'Oat tawar, 2 p.telur rebus, chia 1 sdt', goutSafe: true },
+        { text: 'Orak-arik tahu putih, 1 telur, tomat & pokcoy', goutSafe: true },
+        { text: 'Ubi kukus 100 g, 2 p.telur rebus, timun', goutSafe: true },
+        { text: 'Roti gandum panggang, telur rebus & selada', goutSafe: true },
+        { text: 'Overnight oat, susu low-fat, apel potong', goutSafe: true }
+      ],
+      utama: [
+        { text: 'N.Merah, dada ayam kunyit, buncis kukus', goutSafe: true },
+        { text: 'N.Merah, pindang nila/patin bening, oyong', goutSafe: true },
+        { text: 'N.Merah, pepes tahu kemangi, sup labu siam', goutSafe: true },
+        { text: 'Kt.Kukus dingin, ikan dori kukus jahe, brokoli', goutSafe: true },
+        { text: 'Sup bening ayam, tahu putih, wortel & labu siam', goutSafe: true },
+        { text: 'N.Merah, tempe panggang ketumbar, sawi putih', goutSafe: false }
+      ],
+      camilan: [
+        { text: '1 buah pir segar', goutSafe: true },
+        { text: '1 apel hijau kecil (dgn kulit)', goutSafe: true },
+        { text: 'Yogurt plain 100 g + 1 sdt chia', goutSafe: true },
+        { text: '1 jambu biji potong / 1 jeruk manis', goutSafe: true },
+        { text: '1 putih telur rebus + timun', goutSafe: true },
+        { text: '4 butir kenari / almond tawar', goutSafe: false }
+      ],
+      intermittent: [
+        { text: 'Air putih hangat / dingin', goutSafe: true },
+        { text: 'Kopi hitam tanpa gula / susu', goutSafe: true },
+        { text: 'Teh hijau / teh hitam tawar', goutSafe: true },
+        { text: 'Air infus lemon tipis tawar', goutSafe: true },
+        { text: 'Air seduhan jahe / kunyit tawar', goutSafe: true },
+        { text: 'Air mineral + sejumput elektrolit / garam laut', goutSafe: true }
+      ]
+    };
+
+    // Basis Data Estimasi Kalori Makanan Indonesia (Per 100 g matang / per porsi bumbu)
+    // Sumber: TKPI & Permenkes No. 41/2014 (Kemenkes RI), Sonia dkk. APJCN 2015 (nasi dingin/pati resisten),
+    // serta referensi retensi minyak goreng (USDA FoodData Central / frying-oil retention).
+    const FOOD_CAL_DB = {
+      carbs: [
+        { id: 'none', name: 'Tanpa Karbohidrat', kcalPer100g: 0, note: '0 kkal' },
+        { id: 'nasi_putih_pulen', name: 'Nasi Putih Pulen (hangat)', kcalPer100g: 175, note: 'TKPI/Kemenkes · IG tinggi' },
+        { id: 'nasi_putih_dingin', name: 'Nasi Putih Dingin (24 jam 4°C)', kcalPer100g: 168, note: '±4% lebih rendah / pati resisten naik (APJCN 2015)' },
+        { id: 'nasi_merah', name: 'Nasi Merah Matang', kcalPer100g: 110, note: 'TKPI/Kemenkes · tinggi serat' },
+        { id: 'nasi_hitam', name: 'Nasi Hitam Matang', kcalPer100g: 125, note: 'Estimasi literatur · tinggi serat & antosianin' },
+        { id: 'kentang_kukus', name: 'Kentang Rebus / Kukus', kcalPer100g: 87, note: 'TKPI/USDA' },
+        { id: 'ubi_kukus', name: 'Ubi Jalar Kukus', kcalPer100g: 86, note: 'TKPI/USDA' },
+        { id: 'oat_matang', name: 'Oat Matang / Seduh', kcalPer100g: 75, note: '≈40 g kering + air (150 kkal/200 g)' }
+      ],
+      proteins: [
+        { id: 'none', name: 'Tanpa Lauk', kcalPer100g: 0, oilProfile: 'lean', note: '0 kkal' },
+        { id: 'dada_ayam', name: 'Dada Ayam Tanpa Kulit', kcalPer100g: 165, oilProfile: 'meat', note: 'Rebus/kukus dasar · ramah diet' },
+        { id: 'paha_ayam', name: 'Paha Ayam Tanpa Kulit', kcalPer100g: 180, oilProfile: 'meat', note: 'Rebus/kukus dasar' },
+        { id: 'ikan_putih', name: 'Ikan Nila / Patin / Dori', kcalPer100g: 128, oilProfile: 'meat', note: 'Rebus/kukus dasar · rendah lemak' },
+        { id: 'ikan_kembung', name: 'Ikan Kembung', kcalPer100g: 125, oilProfile: 'meat', note: 'Kaya omega-3 · purin sedang' },
+        { id: 'ikan_lele', name: 'Ikan Lele', kcalPer100g: 105, oilProfile: 'meat', note: 'Serap minyak cukup tinggi saat goreng' },
+        { id: 'tongkol_cakalang', name: 'Ikan Tongkol / Cakalang', kcalPer100g: 111, oilProfile: 'meat', note: 'Waspada purin / asam urat' },
+        { id: 'udang', name: 'Udang Rebus', kcalPer100g: 99, oilProfile: 'meat', note: 'Purin sedang-tinggi' },
+        { id: 'cumi', name: 'Cumi Rebus', kcalPer100g: 92, oilProfile: 'meat', note: 'Purin sedang-tinggi' },
+        { id: 'telur_ayam', name: 'Telur Ayam (1 btr ≈ 60 g)', kcalPer100g: 155, oilProfile: 'egg', note: '±93 kkal/butir rebus' },
+        { id: 'putih_telur', name: 'Putih Telur Rebus', kcalPer100g: 52, oilProfile: 'egg', note: '±17 kkal/butir · aman gout' },
+        { id: 'telur_puyuh', name: 'Telur Puyuh', kcalPer100g: 158, oilProfile: 'egg', note: '≈10 g/btr · kolesterol tinggi' },
+        { id: 'tahu_putih', name: 'Tahu Putih Segar', kcalPer100g: 80, oilProfile: 'tofu', note: 'Berpori tinggi (serap minyak besar)' },
+        { id: 'tempe', name: 'Tempe Kedelai', kcalPer100g: 193, oilProfile: 'tempeh', note: 'Berpori sedang · protein nabati' },
+        { id: 'oncom', name: 'Oncom', kcalPer100g: 187, oilProfile: 'tempeh', note: 'Berpori sedang' },
+        { id: 'daging_sapi', name: 'Daging Sapi Tanpa Lemak', kcalPer100g: 250, oilProfile: 'meat', note: 'Rebus/kukus dasar · purin sedang' },
+        { id: 'bakso_sapi', name: 'Bakso Sapi', kcalPer100g: 200, oilProfile: 'meat', note: '≈20 g/btr · pangan olahan' },
+        { id: 'sosis_ayam', name: 'Sosis Ayam / Sapi', kcalPer100g: 260, oilProfile: 'meat', note: 'Olahan · tinggi natrium & lemak' },
+        { id: 'sarden_teri', name: 'Sarden / Teri Basah', kcalPer100g: 140, oilProfile: 'meat', note: 'Purin tinggi — hindari saat gout!' },
+        { id: 'ati_ampela', name: 'Ati / Ampela Ayam', kcalPer100g: 167, oilProfile: 'meat', note: 'Purin sangat tinggi — hindari gout!' },
+        { id: 'custom_protein', name: '+ Kustom Lauk Sendiri', kcalPer100g: 150, oilProfile: 'meat', note: 'Isi nama & kkal/100g manual' }
+      ],
+      cookMethods: [
+        { id: 'rebus_kukus', name: 'Rebus / Kukus / Panggang kering', addPer100g: { lean: 0, meat: 0, egg: 0, tofu: 0, tempeh: 0 }, note: '+0 kkal minyak' },
+        { id: 'air_fryer', name: 'Air-Fryer (semprot tipis)', addPer100g: { lean: 0, meat: 15, egg: 10, tofu: 15, tempeh: 15 }, note: '0–2% retensi minyak' },
+        { id: 'tumis_minim', name: 'Tumis (minim minyak ±1 sdt/100g)', addPer100g: { lean: 0, meat: 45, egg: 45, tofu: 45, tempeh: 45 }, note: '±45 kkal/100 g' },
+        { id: 'goreng', name: 'Goreng / Deep-Fry', addPer100g: { lean: 0, meat: 70, egg: 80, tofu: 110, tempeh: 90 }, note: 'Retensi minyak 7–12%' },
+        { id: 'goreng_tepung', name: 'Goreng Bertepung / Crispy', addPer100g: { lean: 0, meat: 150, egg: 140, tofu: 165, tempeh: 155 }, note: 'Retensi minyak 15–20%' }
+      ],
+      seasonings: [
+        { id: 'garam_rempah', name: 'Garam saja / rempah segar', kcal: 0, note: '0 kkal (cek batas natrium)' },
+        { id: 'penyedap', name: 'Kaldu bubuk / penyedap (½–1 sdt)', kcal: 10, note: '+10 kkal + natrium tinggi' },
+        { id: 'kecap_manis', name: 'Kecap manis (1 sdm)', kcal: 45, note: '+45 kkal (tinggi gula)' },
+        { id: 'saus_tiram', name: 'Saus tiram / teriyaki (1 sdm)', kcal: 25, note: '+25 kkal' },
+        { id: 'sambal_kemasan', name: 'Sambal / saus kemasan (1 sdm)', kcal: 20, note: '+20 kkal' },
+        { id: 'santan_encer', name: 'Kuah santan encer (50 ml)', kcal: 65, note: '+65 kkal (lemak jenuh)' }
+      ],
+      vegs: [
+        { id: 'none', name: 'Tanpa Sayur', kcalPer100g: 0, note: '0 kkal' },
+        { id: 'sayur_rebus', name: 'Sayur Rebus / Kukus Campur', kcalPer100g: 30, note: 'Aman & tinggi serat' },
+        { id: 'labu_siam', name: 'Labu Siam', kcalPer100g: 19, note: 'Sangat rendah purin & kalori' },
+        { id: 'oyong', name: 'Oyong / Gambas', kcalPer100g: 20, note: 'Rendah purin · cocok sup bening' },
+        { id: 'sawi_putih', name: 'Sawi Putih / Pokcoy', kcalPer100g: 16, note: 'Rendah purin & kalori' },
+        { id: 'brokoli', name: 'Brokoli', kcalPer100g: 35, note: 'Rendah purin · tinggi serat' },
+        { id: 'wortel', name: 'Wortel', kcalPer100g: 35, note: 'Rendah purin · manis alami' },
+        { id: 'buncis', name: 'Buncis / Kacang Panjang', kcalPer100g: 31, note: 'Rendah purin · serat baik' },
+        { id: 'kol_kubis', name: 'Kol / Kubis', kcalPer100g: 25, note: 'Rendah purin' },
+        { id: 'bayam', name: 'Bayam', kcalPer100g: 23, note: 'Tinggi zat besi · purin sedang' },
+        { id: 'kangkung', name: 'Kangkung', kcalPer100g: 19, note: 'Purin sedang · rendah kalori' },
+        { id: 'tauge', name: 'Tauge / Kecambah', kcalPer100g: 30, note: 'Purin sedang' },
+        { id: 'terong', name: 'Terong', kcalPer100g: 25, note: 'Spons minyak bila digoreng/tumis' },
+        { id: 'tomat', name: 'Tomat', kcalPer100g: 18, note: 'Rendah purin · segar' },
+        { id: 'timun', name: 'Timun', kcalPer100g: 15, note: 'Sangat rendah kalori & hidrasi' },
+        { id: 'selada', name: 'Selada / Lalapan Mentah', kcalPer100g: 15, note: 'Sangat rendah kalori' },
+        { id: 'daun_singkong', name: 'Daun Singkong Rebus', kcalPer100g: 50, note: 'Serat tinggi · purin sedang' },
+        { id: 'jagung_manis', name: 'Jagung Manis', kcalPer100g: 86, note: 'Karbo lebih tinggi dari sayur daun' },
+        { id: 'jamur_tiram', name: 'Jamur Tiram / Kancing', kcalPer100g: 33, note: 'Purin sedang' },
+        { id: 'sayur_asem', name: 'Sayur Asem (tanpa melinjo)', kcalPer100g: 30, note: 'Aman purin bila tanpa melinjo' },
+        { id: 'sayur_tumis', name: 'Sayur Tumis Minim Minyak', kcalPer100g: 65, note: 'Sudah termasuk ±1 sdt minyak' },
+        { id: 'custom_veg', name: '+ Kustom Sayur Sendiri', kcalPer100g: 30, note: 'Isi nama & kkal/100g manual' }
+      ]
+    };
+
+    // Konversi Ukuran Rumah Tangga (URT) -> estimasi gram matang
+    // Acuan: Pedoman Gizi Seimbang Permenkes No. 41/2014 & panduan visual porsi makan
+    const FOOD_PORTION_UNITS = {
+      carb: [
+        { id: 'gram', name: 'Gram (manual)', g: 1 },
+        { id: 'sdm', name: 'Sendok makan (sdm)', g: 15 },
+        { id: 'half_genggam', name: '½ Genggam', g: 40 },
+        { id: 'genggam', name: '1 Genggam', g: 80 },
+        { id: 'half_centong', name: '½ Centong', g: 50 },
+        { id: 'centong', name: '1 Centong (¾ gelas)', g: 100 },
+        { id: 'piring_kecil', name: '1 Piring kecil', g: 150 },
+        { id: 'porsi_penuh', name: '1 Porsi penuh', g: 200 }
+      ],
+      protein: [
+        { id: 'gram', name: 'Gram (manual)', g: 1 },
+        { id: 'potong_kecil', name: 'Potong kecil', g: 40 },
+        { id: 'potong_sedang', name: 'Potong sedang', g: 60 },
+        { id: 'telapak', name: 'Telapak tangan (tanpa jari)', g: 85 },
+        { id: 'potong_besar', name: 'Potong besar / 1 dada', g: 100 },
+        { id: 'butir_telur', name: 'Butir telur utuh', g: 60 },
+        { id: 'putih_telur', name: 'Putih telur', g: 33 },
+        { id: 'potong_tahu', name: 'Potong tahu sedang', g: 50 },
+        { id: 'potong_tempe', name: 'Potong tempe sedang', g: 25 },
+        { id: 'sdm_suwir', name: 'Sendok makan (suwir/cincang)', g: 15 }
+      ],
+      veg: [
+        { id: 'gram', name: 'Gram (manual)', g: 1 },
+        { id: 'sendok_sayur', name: 'Sendok sayur', g: 30 },
+        { id: 'half_mangkuk', name: '½ Mangkuk kecil', g: 50 },
+        { id: 'mangkuk', name: '1 Mangkuk kecil', g: 100 },
+        { id: 'piring_lalap', name: '1 Piring sedang / lalapan', g: 150 }
+      ]
+    };
+
+    function estimateMealComposition({ carbId, carbG, proteinId, proteinG, cookId, seasoningIds, vegId, vegG, customProtName = '', customProtKcal = 150, customVegName = '', customVegKcal = 30 }) {
+      const carb = FOOD_CAL_DB.carbs.find(c => c.id === carbId) || FOOD_CAL_DB.carbs[0];
+      const baseProt = FOOD_CAL_DB.proteins.find(p => p.id === proteinId) || FOOD_CAL_DB.proteins[0];
+      const prot = baseProt.id === 'custom_protein'
+        ? { ...baseProt, name: customProtName.trim() || 'Lauk Kustom', kcalPer100g: Math.max(0, Number(customProtKcal || 0)) }
+        : baseProt;
+      const cook = FOOD_CAL_DB.cookMethods.find(m => m.id === cookId) || FOOD_CAL_DB.cookMethods[0];
+      const baseVeg = FOOD_CAL_DB.vegs.find(v => v.id === vegId) || FOOD_CAL_DB.vegs[0];
+      const veg = baseVeg.id === 'custom_veg'
+        ? { ...baseVeg, name: customVegName.trim() || 'Sayur Kustom', kcalPer100g: Math.max(0, Number(customVegKcal || 0)) }
+        : baseVeg;
+
+      const cG = Math.max(0, Number(carbG || 0));
+      const pG = Math.max(0, Number(proteinG || 0));
+      const vG = Math.max(0, Number(vegG || 0));
+
+      const carbKcal = Math.round((carb.kcalPer100g * cG) / 100);
+      const proteinBaseKcal = Math.round((prot.kcalPer100g * pG) / 100);
+      const addRate = (prot.id === 'none' || pG <= 0) ? 0 : (cook.addPer100g[prot.oilProfile] || 0);
+      const cookOilKcal = Math.round((addRate * pG) / 100);
+
+      const selSeasonings = (seasoningIds || [])
+        .map(id => FOOD_CAL_DB.seasonings.find(s => s.id === id))
+        .filter(Boolean);
+      const seasoningKcal = selSeasonings.reduce((s, item) => s + item.kcal, 0);
+      const vegKcal = Math.round((veg.kcalPer100g * vG) / 100);
+
+      const totalKcal = carbKcal + proteinBaseKcal + cookOilKcal + seasoningKcal + vegKcal;
+      const parts = [];
+      if (carb.id !== 'none' && cG > 0) parts.push(`${carb.name} (${cG} g)`);
+      if (prot.id !== 'none' && pG > 0) parts.push(`${prot.name} (${pG} g, ${cook.name.split(' (')[0]})`);
+      if (selSeasonings.length) parts.push(selSeasonings.map(s => s.name.split(' (')[0]).join(', '));
+      if (veg.id !== 'none' && vG > 0) parts.push(`${veg.name.split(' (')[0]} (${vG} g)`);
+
+      return {
+        carbKcal,
+        proteinBaseKcal,
+        cookOilKcal,
+        seasoningKcal,
+        vegKcal,
+        totalKcal,
+        summaryText: parts.join(' + ') || 'Menu kustom',
+        carb,
+        prot,
+        cook,
+        veg
+      };
+    }
 
     // Metadata tiap bulan (Bab 6)
     const MONTH_META = [
@@ -1029,6 +1683,15 @@
           targetCalories: 1995,
           waterTarget: 12 // 12 gelas (3 Liter)
         },
+        auth: {
+          isLoggedIn: false,
+          isVerified: false,
+          isDemo: false,
+          currentIdentifier: '',
+          verifiedAt: null,
+          focusConditions: ['hnp', 'diabetes', 'gout'],
+          accounts: {} // keyed by lowercase email/phone -> { name, pin, verified }
+        },
         budget: {
           baseMonthlyFoodIdrAt1500: 1240000, // estimasi ilustratif — dapat diubah
           monthlyEnvelopeIdr: 1700000,
@@ -1042,6 +1705,8 @@
         groceryChecked: {},
         customGrocery: [],
         sopChecked: {},
+        quickNotes: [], // { id, date, time, text } tersimpan lokal di memori HP
+        dataSaverMode: false,
         ui: {
           showPlateGuide: true,
           guideSubTab: 'bahan',
@@ -1065,6 +1730,12 @@
           ...def,
           ...parsed,
           profile: { ...def.profile, ...(parsed.profile || {}) },
+          auth: {
+            ...def.auth,
+            ...(parsed.auth || {}),
+            accounts: { ...((parsed.auth && parsed.auth.accounts) || {}) },
+            focusConditions: Array.isArray(parsed.auth && parsed.auth.focusConditions) ? parsed.auth.focusConditions : def.auth.focusConditions
+          },
           budget: {
             ...def.budget,
             ...(parsed.budget || {}),
@@ -1072,6 +1743,8 @@
             actualPricesIdr: { ...((parsed.budget && parsed.budget.actualPricesIdr) || {}) }
           },
           labs: { ...def.labs, ...(parsed.labs || {}) },
+          quickNotes: Array.isArray(parsed.quickNotes) ? parsed.quickNotes : [],
+          dataSaverMode: !!parsed.dataSaverMode,
           ui: { ...def.ui, ...(parsed.ui || {}) }
         };
       } catch (e) {
@@ -1154,6 +1827,7 @@
       if (!state.logs[dateStr]) {
         return {
           meals: [false, false, false, false],
+          customMeals: {}, // { '0': { text, customCal } }
           swapped: false,
           water: 0,
           ramadanWater: { buka: 0, malam: 0, sahur: 0 }, // Rumus 2-4-2
@@ -1182,6 +1856,7 @@
       const l = state.logs[dateStr];
       return {
         meals: Array.isArray(l.meals) ? l.meals : [false, false, false, false],
+        customMeals: (l.customMeals && typeof l.customMeals === 'object') ? l.customMeals : {},
         swapped: !!l.swapped,
         water: Number(l.water || 0),
         ramadanWater: l.ramadanWater || { buka: 0, malam: 0, sahur: 0 },
@@ -1376,14 +2051,18 @@
       const root = document.documentElement;
       if (state.theme === 'dark') root.classList.add('dark');
       else root.classList.remove('dark');
+      if (state.dataSaverMode) document.body.classList.add('data-saver');
+      else document.body.classList.remove('data-saver');
 
       const iconSvg = state.theme === 'dark'
         ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
         : '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
       const mIcon = document.getElementById('mobileThemeIcon');
       const dIcon = document.getElementById('desktopThemeIcon');
+      const lIcon = document.getElementById('landingThemeIcon');
       if (mIcon) mIcon.innerHTML = iconSvg;
       if (dIcon) dIcon.innerHTML = iconSvg;
+      if (lIcon) lIcon.innerHTML = iconSvg;
     }
 
     function toggleTheme() {
@@ -1535,6 +2214,27 @@
       const mealsChecked = log.meals.filter(Boolean).length;
       const habitsChecked = Object.values(log.habits).filter(Boolean).length;
 
+      // Akumulasi kalori terjadwal & tercapai (termasuk slot Intermittent 0 kkal)
+      const getSlotEffectiveInfo = (idx) => {
+        const realIdx = (!ramadan && log.swapped) ? (idx === 1 ? 3 : idx === 3 ? 1 : idx) : idx;
+        const customObj = log.customMeals && log.customMeals[String(realIdx)];
+        const isIF = !!(customObj && customObj.isIF);
+        const hasCustomCal = !!(customObj && customObj.customCal !== '' && customObj.customCal !== undefined && customObj.customCal !== null);
+        const mealCal = isIF ? 0 : (hasCustomCal ? Number(customObj.customCal) : slotMeta[idx].cal);
+        const mealText = (customObj && customObj.text) ? customObj.text : displayedPlan[idx];
+        const isCustom = !!(customObj && (customObj.text || isIF));
+        return { realIdx, customObj, isIF, mealCal, mealText, isCustom };
+      };
+      let scheduledTotalKcal = 0;
+      let checkedTotalKcal = 0;
+      let ifSlotCount = 0;
+      slotMeta.forEach((_, idx) => {
+        const info = getSlotEffectiveInfo(idx);
+        scheduledTotalKcal += info.mealCal;
+        if (displayedMeals[idx]) checkedTotalKcal += info.mealCal;
+        if (info.isIF) ifSlotCount += 1;
+      });
+
       // Kalkulasi SVG Ring Progres
       const radius = 34;
       const circumference = 2 * Math.PI * radius;
@@ -1658,6 +2358,52 @@
           </div>
         </div>
 
+
+        <!-- Fokus Pemantauan Aktif (Dari Verifikasi Data) -->
+        ${(state.auth && Array.isArray(state.auth.focusConditions) && state.auth.focusConditions.length > 0) ? `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-brand-rule/60 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-brand-teal dark:text-emerald-400">Fokus Pemantauan Aktif (${state.auth.focusConditions.length})</div>
+              <button onclick="openVerifyFlow()" class="text-[10px] font-bold text-brand-sage dark:text-emerald-300 hover:underline">Ubah Fokus</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${state.auth.focusConditions.map(id => {
+                const it = OBESITY_FOCUS_CATALOG.find(x => x.id === id);
+                if (!it) return '';
+                return `<span title="${escapeHtml(it.tip)}" class="px-2.5 py-1 rounded-full bg-brand-mint/80 dark:bg-emerald-950/50 border border-brand-sage/40 text-[10px] font-semibold text-brand-teal dark:text-emerald-200">${escapeHtml(it.label)}</span>`;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Catatan Cepat Lokal (Tersimpan di Memori HP) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-brand-rule/60 dark:border-slate-800 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-brand-teal dark:text-emerald-400 flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              Catatan Cepat (Memori HP Lokal)
+            </h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-mint dark:bg-slate-800 text-brand-teal dark:text-emerald-300">${(state.quickNotes || []).length} tersimpan</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="quickNoteInput" type="text" placeholder="Tulis catatan menu, belanja, atau keluhan..."
+              onkeydown="if(event.key==='Enter') addQuickNote()"
+              class="flex-1 px-3 py-2 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+            <button onclick="addQuickNote()" class="px-3.5 py-2 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-bold shrink-0">Simpan</button>
+          </div>
+          ${(state.quickNotes || []).length > 0 ? `
+            <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+              ${(state.quickNotes || []).slice(0, 6).map(n => `
+                <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-brand-tint/60 dark:bg-slate-800/50 border border-brand-rule/40 dark:border-slate-700 text-xs">
+                  <div class="min-w-0">
+                    <div class="text-[#1F2A28] dark:text-slate-100 leading-snug break-words">${escapeHtml(n.text)}</div>
+                    <div class="text-[10px] text-[#526360] dark:text-slate-400 mt-0.5">${escapeHtml(n.date)} · ${escapeHtml(n.time)}</div>
+                  </div>
+                  <button onclick="deleteQuickNote('${n.id}')" class="p-1 text-redmuted hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg shrink-0" title="Hapus catatan">✕</button>
+                </div>`).join('')}
+            </div>` : '<p class="text-[11px] text-[#526360] dark:text-slate-400">Belum ada catatan lokal. Semua catatan langsung tersimpan di memori perangkat Anda tanpa kuota data.</p>'}
+        </div>
+
         <!-- Grid Dua Kolom untuk Desktop -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
@@ -1671,7 +2417,7 @@
                   <h3 class="font-bold text-sm sm:text-base text-brand-teal dark:text-emerald-400">
                     ${ramadan ? 'Jadwal Makan Ramadan 1448 H' : 'Menu Terjadwal Hari Ini'}
                   </h3>
-                  <p class="text-[11px] text-[#526360] dark:text-slate-400">Ketuk kartu saat selesai makan sesuai urutan: <strong>Sayur → Protein → Karbo</strong></p>
+                  <p class="text-[11px] text-[#526360] dark:text-slate-400">Ketuk kartu saat selesai makan/IF. Urutan makan: <strong>Sayur → Protein → Karbo</strong></p>
                 </div>
                 ${!ramadan ? `
                   <button onclick="toggleSwapMeals()" class="px-2.5 py-1.5 rounded-xl bg-brand-mint dark:bg-slate-800 text-brand-teal dark:text-emerald-300 text-[11px] font-semibold hover:bg-brand-rule/40 transition shrink-0" title="Tukar menu Siang & Malam (diperbolehkan di Panduan)">
@@ -1679,12 +2425,22 @@
                   </button>` : ''}
               </div>
 
+              <div class="flex flex-wrap items-center gap-1.5 mb-3 text-[11px]">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700 text-[#1F2A28] dark:text-slate-200 tabular-nums">
+                  Akumulasi Terjadwal: <strong>${scheduledTotalKcal.toLocaleString('id-ID')} kkal</strong>
+                </span>
+                <span class="px-2.5 py-1 rounded-lg bg-brand-mint dark:bg-emerald-950/60 border border-brand-sage/40 dark:border-emerald-800 text-brand-teal dark:text-emerald-300 tabular-nums">
+                  Tercapai (Ceklis): <strong>${checkedTotalKcal.toLocaleString('id-ID')} kkal</strong>
+                </span>
+                ${ifSlotCount > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 text-sky-800 dark:text-sky-300 font-semibold tabular-nums">IF: ${ifSlotCount} sesi (0 kkal)</span>` : ''}
+              </div>
+
               <div class="space-y-2.5">
                 ${slotMeta.map((meta, idx) => {
-                  const realIdx = (!ramadan && log.swapped) ? (idx === 1 ? 3 : idx === 3 ? 1 : idx) : idx;
+                  const { realIdx, isIF, mealCal, mealText, isCustom } = getSlotEffectiveInfo(idx);
                   const done = !!displayedMeals[idx];
                   return `
-                    <button onclick="toggleMeal(${realIdx})" class="w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition active:scale-[0.99] ${
+                    <div onclick="toggleMeal(${realIdx})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMeal(${realIdx});}" class="w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition cursor-pointer active:scale-[0.99] ${
                       done
                         ? 'bg-brand-mint/80 dark:bg-emerald-950/40 border-brand-teal/40 dark:border-emerald-700'
                         : 'bg-brand-tint/60 dark:bg-slate-800/40 border-brand-rule/50 dark:border-slate-700 hover:border-brand-sage'
@@ -1698,13 +2454,19 @@
                       </div>
                       <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                          <span class="text-xs font-bold text-brand-teal dark:text-emerald-400">${meta.time} · ${meta.title}</span>
-                          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-800 text-[#526360] dark:text-slate-300 tabular-nums border border-brand-rule/40 dark:border-slate-700">±${meta.cal} kkal</span>
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs font-bold text-brand-teal dark:text-emerald-400">${meta.time} · ${meta.title}</span>
+                            ${isIF ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 text-[9px] font-bold">IF · Puasa</span>' : (isCustom ? '<span class="px-1.5 py-0.5 rounded bg-amberwarm-soft dark:bg-amber-950/70 text-amberwarm dark:text-amber-300 text-[9px] font-bold">Kustom</span>' : '')}
+                          </div>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md tabular-nums border ${isIF ? 'bg-sky-50 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border-sky-200 dark:border-sky-800' : 'bg-white dark:bg-slate-800 text-[#526360] dark:text-slate-300 border-brand-rule/40 dark:border-slate-700'}">${isIF ? '0 kkal' : `±${mealCal} kkal`}</span>
+                            <button type="button" onclick="event.stopPropagation(); openEditMealModal(${realIdx}, '${escapeHtml(meta.title)}', ${meta.cal})" class="px-2 py-0.5 rounded-md bg-brand-mint dark:bg-slate-800 text-brand-teal dark:text-emerald-300 border border-brand-rule/60 dark:border-slate-700 text-[10px] font-bold hover:bg-brand-rule/40 transition" title="Ganti menu atau aktifkan Intermittent Fasting (0 kkal)">✎ Ganti</button>
+                          </div>
                         </div>
-                        <p class="text-sm font-medium mt-1 leading-snug ${done ? 'line-through text-[#526360] dark:text-slate-400' : 'text-[#1F2A28] dark:text-slate-100'}">${escapeHtml(displayedPlan[idx])}</p>
-                        <p class="text-[11px] text-[#526360] dark:text-slate-400 mt-0.5">${meta.note}</p>
+                        <p class="text-sm font-medium mt-1 leading-snug ${done ? 'line-through text-[#526360] dark:text-slate-400' : 'text-[#1F2A28] dark:text-slate-100'}">${escapeHtml(mealText)}</p>
+                        <p class="text-[11px] text-[#526360] dark:text-slate-400 mt-0.5">${isIF ? 'Mode Intermittent Fasting — asupan 0 kkal tetap terakumulasi &amp; dihitung di progres.' : meta.note}</p>
                       </div>
-                    </button>`;
+                    </div>`;
                 }).join('')}
               </div>
 
@@ -1961,6 +2723,611 @@
       updateLog(selectedDate, l => { l.meals[idx] = !l.meals[idx]; });
       renderToday();
     }
+
+    function openEditMealModal(slotIdx, slotTitle, defaultCal) {
+      const log = getLog(selectedDate);
+      const basePlan = getMealPlanForDate(selectedDate);
+      const origText = basePlan[slotIdx] || '';
+      const existing = log.customMeals && log.customMeals[String(slotIdx)];
+      const curIsIF = !!(existing && existing.isIF);
+      const curText = (existing && existing.text) ? existing.text : origText;
+      const hasCurCal = !!(existing && existing.customCal !== '' && existing.customCal !== undefined && existing.customCal !== null);
+      const curCal = curIsIF ? '0' : (hasCurCal ? String(existing.customCal) : '');
+
+      const catKey = slotIdx === 0 ? 'sarapan' : slotIdx === 2 ? 'camilan' : 'utama';
+      const picks = SAFE_MEAL_SWAPS[catKey].filter(p => !log.goutFlare || p.goutSafe);
+      const ifPicks = SAFE_MEAL_SWAPS.intermittent || [];
+
+      const body = `
+        <div class="space-y-3">
+          <div class="p-2.5 rounded-xl bg-brand-tint dark:bg-slate-800/70 border border-brand-rule/40 dark:border-slate-700 text-[11px] text-[#526360] dark:text-slate-300">
+            <strong>Menu Rekomendasi Buku:</strong> ${escapeHtml(origText)}
+          </div>
+
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 cursor-pointer">
+            <input id="editMealIsIF" type="checkbox" ${curIsIF ? 'checked' : ''} onchange="toggleIFInModal(this.checked, ${defaultCal})"
+              class="mt-0.5 w-4 h-4 rounded border-sky-400 text-sky-700 focus:ring-sky-500" />
+            <span class="text-xs leading-snug">
+              <strong class="text-sky-900 dark:text-sky-200">Mode Intermittent / Puasa (0 kkal)</strong>
+              <span class="block text-[11px] text-sky-800/80 dark:text-sky-300/80">Segmen ini dicatat 0 kkal &amp; tetap dihitung dalam akumulasi harian.</span>
+            </span>
+          </label>
+
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-sky-800 dark:text-sky-300">
+              Pilih Cepat Menu Intermittent (0 kkal)
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${ifPicks.map(p => `
+                <button type="button" onclick="pickIFOption('${escapeHtml(p.text).replace(/'/g, "\\'")}')"
+                  class="text-left px-2.5 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-[11px] font-medium text-sky-900 dark:text-sky-200 hover:bg-sky-100 dark:hover:bg-sky-900/50 transition">
+                  ${escapeHtml(p.text)}
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <details class="rounded-xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/70 p-3 space-y-2.5" open>
+            <summary class="cursor-pointer text-[11px] font-bold text-brand-teal dark:text-emerald-300 select-none">
+              Kalkulator Estimasi Kalori Porsi, Metode Masak &amp; Bumbu
+            </summary>
+            <div class="p-2 rounded-lg bg-white/85 dark:bg-slate-900/75 border border-brand-rule/50 dark:border-slate-700 space-y-1.5">
+              <div class="text-[10px] font-bold text-brand-teal dark:text-emerald-300">Ketik Cepat &amp; Deteksi Otomatis</div>
+              <div class="flex gap-1.5">
+                <input id="estQuickDetectInp" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();runFoodAutoDetect();}"
+                  placeholder="Contoh: nasi dingin 1 centong, lele goreng, brokoli, kecap"
+                  class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 dark:border-slate-700 text-[11px]" />
+                <button type="button" onclick="runFoodAutoDetect()" class="px-2.5 py-1.5 rounded-lg bg-brand-teal hover:bg-brand-tealDark text-white text-[10px] font-bold shrink-0">Deteksi</button>
+              </div>
+              <div id="estDetectStatus" class="text-[10px] text-[#526360] dark:text-slate-400"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-[11px]">
+              <!-- Karbohidrat + URT + Stepper + Gram editable -->
+              <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-brand-rule/40 dark:border-slate-700 space-y-1.5">
+                <label class="block font-bold text-[#1F2A28] dark:text-slate-200" for="estCarbId">Karbohidrat</label>
+                <select id="estCarbId" onchange="updateMealEstimatorPreview()" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[11px]">
+                  ${FOOD_CAL_DB.carbs.map(c => `<option value="${c.id}" ${c.id === 'nasi_merah' ? 'selected' : ''}>${escapeHtml(c.name)} (${c.kcalPer100g}/100g)</option>`).join('')}
+                </select>
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <select id="estCarbUnit" onchange="syncUnitToGram('carb')" class="col-span-7 px-1.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[10px]">
+                    ${FOOD_PORTION_UNITS.carb.map(u => `<option value="${u.id}" ${u.id === 'centong' ? 'selected' : ''}>${escapeHtml(u.name)}${u.id !== 'gram' ? ` (≈${u.g}g)` : ''}</option>`).join('')}
+                  </select>
+                  <div class="col-span-5 flex items-center gap-0.5">
+                    <button type="button" onclick="stepPortionQty('carb', -1)" class="w-6 h-6 rounded bg-brand-mint dark:bg-slate-800 border border-brand-rule/60 text-brand-teal dark:text-emerald-300 font-bold leading-none">-</button>
+                    <input id="estCarbQty" type="number" min="0" max="30" step="0.5" value="${slotIdx === 2 ? 0 : 1}" oninput="syncUnitToGram('carb')" class="w-full min-w-0 px-1 py-1 rounded bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[10px] text-center tabular-nums" />
+                    <button type="button" onclick="stepPortionQty('carb', 1)" class="w-6 h-6 rounded bg-brand-mint dark:bg-slate-800 border border-brand-rule/60 text-brand-teal dark:text-emerald-300 font-bold leading-none">+</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-1 flex-wrap">
+                  <div class="flex items-center gap-1">
+                    <span class="text-[10px] text-[#526360] dark:text-slate-400">Est. gram:</span>
+                    <input id="estCarbG" type="number" min="0" max="800" step="5" value="${slotIdx === 2 ? 0 : 100}" oninput="onManualGramInput('carb')" class="w-16 px-1.5 py-0.5 rounded bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 dark:border-slate-700 text-[10px] font-bold tabular-nums" />
+                    <span class="text-[10px] text-[#526360] dark:text-slate-400">g</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <button type="button" onclick="pickUnitPreset('carb', 'sdm', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 sdm</button>
+                    <button type="button" onclick="pickUnitPreset('carb', 'sdm', 2)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">2 sdm</button>
+                    <button type="button" onclick="pickUnitPreset('carb', 'half_genggam', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">½ gggm</button>
+                    <button type="button" onclick="pickUnitPreset('carb', 'genggam', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 gggm</button>
+                    <button type="button" onclick="pickUnitPreset('carb', 'centong', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 ctng</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lauk Utama + URT + Stepper + Gram editable -->
+              <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-brand-rule/40 dark:border-slate-700 space-y-1.5">
+                <label class="block font-bold text-[#1F2A28] dark:text-slate-200" for="estProtId">Lauk Utama</label>
+                <select id="estProtId" onchange="onProteinChanged()" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[11px]">
+                  ${FOOD_CAL_DB.proteins.map(pr => `<option value="${pr.id}" ${pr.id === 'dada_ayam' ? 'selected' : ''}>${escapeHtml(pr.name)} (${pr.kcalPer100g}/100g)</option>`).join('')}
+                </select>
+                <div id="customProtRow" class="hidden grid grid-cols-12 gap-1">
+                  <input id="customProtName" type="text" placeholder="Nama lauk kustom" oninput="updateMealEstimatorPreview()" class="col-span-7 px-2 py-1 rounded bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 text-[10px]" />
+                  <input id="customProtKcal" type="number" min="0" max="900" value="150" placeholder="kkal/100g" oninput="updateMealEstimatorPreview()" class="col-span-5 px-2 py-1 rounded bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 text-[10px] tabular-nums" />
+                </div>
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <select id="estProtUnit" onchange="syncUnitToGram('protein')" class="col-span-7 px-1.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[10px]">
+                    ${FOOD_PORTION_UNITS.protein.map(u => `<option value="${u.id}" ${u.id === 'potong_besar' ? 'selected' : ''}>${escapeHtml(u.name)}${u.id !== 'gram' ? ` (≈${u.g}g)` : ''}</option>`).join('')}
+                  </select>
+                  <div class="col-span-5 flex items-center gap-0.5">
+                    <button type="button" onclick="stepPortionQty('protein', -1)" class="w-6 h-6 rounded bg-brand-mint dark:bg-slate-800 border border-brand-rule/60 text-brand-teal dark:text-emerald-300 font-bold leading-none">-</button>
+                    <input id="estProtQty" type="number" min="0" max="20" step="0.5" value="${slotIdx === 2 ? 0 : 1}" oninput="syncUnitToGram('protein')" class="w-full min-w-0 px-1 py-1 rounded bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[10px] text-center tabular-nums" />
+                    <button type="button" onclick="stepPortionQty('protein', 1)" class="w-6 h-6 rounded bg-brand-mint dark:bg-slate-800 border border-brand-rule/60 text-brand-teal dark:text-emerald-300 font-bold leading-none">+</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-1 flex-wrap">
+                  <div class="flex items-center gap-1">
+                    <span class="text-[10px] text-[#526360] dark:text-slate-400">Est. gram:</span>
+                    <input id="estProtG" type="number" min="0" max="600" step="5" value="${slotIdx === 2 ? 0 : 100}" oninput="onManualGramInput('protein')" class="w-16 px-1.5 py-0.5 rounded bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 dark:border-slate-700 text-[10px] font-bold tabular-nums" />
+                    <span class="text-[10px] text-[#526360] dark:text-slate-400">g</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <button type="button" onclick="pickUnitPreset('protein', 'potong_kecil', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 ptg kcl</button>
+                    <button type="button" onclick="pickUnitPreset('protein', 'potong_sedang', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 ptg sdg</button>
+                    <button type="button" onclick="pickUnitPreset('protein', 'telapak', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 telapak</button>
+                    <button type="button" onclick="pickUnitPreset('protein', 'butir_telur', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 btr</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Metode Masak -->
+              <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-brand-rule/40 dark:border-slate-700 space-y-1">
+                <label class="block font-bold text-[#1F2A28] dark:text-slate-200" for="estCookId">Metode Masak Lauk</label>
+                <select id="estCookId" onchange="updateMealEstimatorPreview()" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[11px]">
+                  ${FOOD_CAL_DB.cookMethods.map(m => `<option value="${m.id}">${escapeHtml(m.name)} (${escapeHtml(m.note)})</option>`).join('')}
+                </select>
+                <div class="text-[10px] text-[#526360] dark:text-slate-400">Otomatis hitung serapan minyak berdasarkan jenis bahan &amp; berat gram.</div>
+              </div>
+
+              <!-- Sayur Pendamping + URT + Stepper + Gram editable -->
+              <div class="p-2 rounded-lg bg-white/70 dark:bg-slate-900/60 border border-brand-rule/40 dark:border-slate-700 space-y-1.5">
+                <label class="block font-bold text-[#1F2A28] dark:text-slate-200" for="estVegId">Sayur Pendamping</label>
+                <select id="estVegId" onchange="onVegChanged()" class="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[11px]">
+                  ${FOOD_CAL_DB.vegs.map(v => `<option value="${v.id}" ${v.id === 'sayur_rebus' ? 'selected' : ''}>${escapeHtml(v.name)} (${v.kcalPer100g}/100g)</option>`).join('')}
+                </select>
+                <div id="customVegRow" class="hidden grid grid-cols-12 gap-1">
+                  <input id="customVegName" type="text" placeholder="Nama sayur kustom" oninput="updateMealEstimatorPreview()" class="col-span-7 px-2 py-1 rounded bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 text-[10px]" />
+                  <input id="customVegKcal" type="number" min="0" max="500" value="30" placeholder="kkal/100g" oninput="updateMealEstimatorPreview()" class="col-span-5 px-2 py-1 rounded bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 text-[10px] tabular-nums" />
+                </div>
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <select id="estVegUnit" onchange="syncUnitToGram('veg')" class="col-span-7 px-1.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[10px]">
+                    ${FOOD_PORTION_UNITS.veg.map(u => `<option value="${u.id}" ${u.id === 'mangkuk' ? 'selected' : ''}>${escapeHtml(u.name)}${u.id !== 'gram' ? ` (≈${u.g}g)` : ''}</option>`).join('')}
+                  </select>
+                  <div class="col-span-5 flex items-center gap-0.5">
+                    <button type="button" onclick="stepPortionQty('veg', -1)" class="w-6 h-6 rounded bg-brand-mint dark:bg-slate-800 border border-brand-rule/60 text-brand-teal dark:text-emerald-300 font-bold leading-none">-</button>
+                    <input id="estVegQty" type="number" min="0" max="15" step="0.5" value="${slotIdx === 2 ? 0 : 1}" oninput="syncUnitToGram('veg')" class="w-full min-w-0 px-1 py-1 rounded bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[10px] text-center tabular-nums" />
+                    <button type="button" onclick="stepPortionQty('veg', 1)" class="w-6 h-6 rounded bg-brand-mint dark:bg-slate-800 border border-brand-rule/60 text-brand-teal dark:text-emerald-300 font-bold leading-none">+</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-1 flex-wrap">
+                  <div class="flex items-center gap-1">
+                    <span class="text-[10px] text-[#526360] dark:text-slate-400">Est. gram:</span>
+                    <input id="estVegG" type="number" min="0" max="500" step="10" value="${slotIdx === 2 ? 0 : 100}" oninput="onManualGramInput('veg')" class="w-16 px-1.5 py-0.5 rounded bg-brand-tint dark:bg-slate-800 border border-brand-rule/60 dark:border-slate-700 text-[10px] font-bold tabular-nums" />
+                    <span class="text-[10px] text-[#526360] dark:text-slate-400">g</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <button type="button" onclick="pickUnitPreset('veg', 'sendok_sayur', 2)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">2 sdk</button>
+                    <button type="button" onclick="pickUnitPreset('veg', 'mangkuk', 1)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-brand-rule/50 text-[9px] font-semibold hover:bg-brand-mint">1 mgk</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="text-[10px] font-semibold text-[#526360] dark:text-slate-300">Bumbu / Penyedap (bisa pilih lebih dari 1):</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${FOOD_CAL_DB.seasonings.map((s, si) => `
+                  <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-brand-rule/50 dark:border-slate-700 text-[10px] cursor-pointer">
+                    <input type="checkbox" class="est-seasoning-cb rounded" value="${s.id}" ${si === 0 ? 'checked' : ''} onchange="updateMealEstimatorPreview()" />
+                    <span>${escapeHtml(s.name)} <strong class="text-brand-teal dark:text-emerald-400">+${s.kcal}</strong></span>
+                  </label>`).join('')}
+              </div>
+            </div>
+
+            <div id="estMealBreakdown" class="p-2.5 rounded-lg bg-white/90 dark:bg-slate-900/90 border border-emerald-200/80 dark:border-emerald-900 text-[11px] space-y-1"></div>
+            <button type="button" onclick="applyEstimatedMealToInputs()" class="w-full py-2 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-[11px] font-bold transition">
+              Pakai Estimasi Ini ke Menu &amp; Kalori
+            </button>
+          </details>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1" for="editMealTextInp">Menu Pengganti / Kustom</label>
+            <textarea id="editMealTextInp" rows="2" class="w-full px-3 py-2 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand-teal">${escapeHtml(curText)}</textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1" for="editMealCalInp">Estimasi Kalori Kustom (opsional, kkal)</label>
+            <input id="editMealCalInp" type="number" min="0" max="2000" step="10" value="${escapeHtml(curCal)}" ${curIsIF ? 'readonly' : ''} placeholder="Kosongkan untuk pakai acuan (±${defaultCal} kkal)"
+              class="w-full px-3 py-2 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-brand-teal ${curIsIF ? 'opacity-70' : ''}" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-brand-teal dark:text-emerald-400">
+              Pilih Cepat Rekomendasi Aman ${log.goutFlare ? '(Difilter Aman Asam Urat Akut)' : ''}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${picks.map(p => `
+                <button type="button" onclick="pickSafeMealSwap('${escapeHtml(p.text).replace(/'/g, "\\'")}')"
+                  class="text-left px-2.5 py-1.5 rounded-xl bg-brand-mint/70 dark:bg-slate-800 border border-brand-sage/40 text-[11px] font-medium text-[#1F2A28] dark:text-slate-200 hover:bg-brand-rule/40 transition">
+                  ${escapeHtml(p.text)}
+                </button>`).join('')}
+            </div>
+          </div>
+        </div>`;
+
+      const footer = `
+        ${existing ? `<button onclick="resetCustomMeal(${slotIdx})" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#526360] dark:text-slate-300 text-xs font-bold mr-auto">Kembalikan Default</button>` : ''}
+        <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Batal</button>
+        <button onclick="saveCustomMeal(${slotIdx})" class="px-4 py-2 rounded-xl bg-brand-teal text-white text-xs font-bold">Simpan Menu</button>`;
+
+      openModal(`Ganti Menu: ${slotTitle}`, body, footer);
+      setTimeout(updateMealEstimatorPreview, 0);
+    }
+
+    function setEstGram(inputId, g) {
+      const inp = document.getElementById(inputId);
+      if (inp) inp.value = String(g);
+      updateMealEstimatorPreview();
+    }
+
+    function getUnitIdsForKind(kind) {
+      if (kind === 'carb') return { u: 'estCarbUnit', q: 'estCarbQty', g: 'estCarbG' };
+      if (kind === 'protein') return { u: 'estProtUnit', q: 'estProtQty', g: 'estProtG' };
+      return { u: 'estVegUnit', q: 'estVegQty', g: 'estVegG' };
+    }
+
+    function syncUnitToGram(kind) {
+      const ids = getUnitIdsForKind(kind);
+      const unitSel = document.getElementById(ids.u);
+      const qtyInp = document.getElementById(ids.q);
+      const gramInp = document.getElementById(ids.g);
+      if (!unitSel || !qtyInp || !gramInp) return;
+      const unitObj = (FOOD_PORTION_UNITS[kind] || []).find(x => x.id === unitSel.value);
+      const qty = Math.max(0, Number(qtyInp.value || 0));
+      if (unitObj && unitObj.id !== 'gram') {
+        gramInp.value = String(Math.round(unitObj.g * qty));
+      } else {
+        gramInp.value = String(Math.round(qty));
+      }
+      updateMealEstimatorPreview();
+    }
+
+    function stepPortionQty(kind, delta) {
+      const ids = getUnitIdsForKind(kind);
+      const unitSel = document.getElementById(ids.u);
+      const qtyInp = document.getElementById(ids.q);
+      if (!qtyInp) return;
+      const isGramMode = unitSel && unitSel.value === 'gram';
+      const step = isGramMode ? 10 : 1;
+      const cur = Number(qtyInp.value || 0);
+      qtyInp.value = String(Math.max(0, Number((cur + delta * step).toFixed(1))));
+      syncUnitToGram(kind);
+    }
+
+    function pickUnitPreset(kind, unitId, qty) {
+      const ids = getUnitIdsForKind(kind);
+      const unitSel = document.getElementById(ids.u);
+      const qtyInp = document.getElementById(ids.q);
+      if (unitSel) unitSel.value = unitId;
+      if (qtyInp) qtyInp.value = String(qty);
+      syncUnitToGram(kind);
+    }
+
+    function onManualGramInput(kind) {
+      const ids = getUnitIdsForKind(kind);
+      const unitSel = document.getElementById(ids.u);
+      const qtyInp = document.getElementById(ids.q);
+      const gramInp = document.getElementById(ids.g);
+      if (unitSel && gramInp && qtyInp) {
+        unitSel.value = 'gram';
+        qtyInp.value = gramInp.value || '0';
+      }
+      updateMealEstimatorPreview();
+    }
+
+    function onProteinChanged() {
+      const pid = document.getElementById('estProtId')?.value;
+      const customRow = document.getElementById('customProtRow');
+      if (customRow) customRow.classList.toggle('hidden', pid !== 'custom_protein');
+      const unitSel = document.getElementById('estProtUnit');
+      const qtyInp = document.getElementById('estProtQty');
+      if (unitSel && qtyInp && Number(qtyInp.value || 0) > 0) {
+        if (pid === 'telur_ayam') unitSel.value = 'butir_telur';
+        else if (pid === 'putih_telur') unitSel.value = 'putih_telur';
+        else if (pid === 'tahu_putih') unitSel.value = 'potong_tahu';
+        else if (pid === 'tempe' || pid === 'oncom') unitSel.value = 'potong_tempe';
+        else if (pid === 'none') qtyInp.value = '0';
+        syncUnitToGram('protein');
+        return;
+      }
+      updateMealEstimatorPreview();
+    }
+
+    function onVegChanged() {
+      const vid = document.getElementById('estVegId')?.value;
+      const customRow = document.getElementById('customVegRow');
+      if (customRow) customRow.classList.toggle('hidden', vid !== 'custom_veg');
+      updateMealEstimatorPreview();
+    }
+
+    function runFoodAutoDetect() {
+      const raw = (document.getElementById('estQuickDetectInp')?.value || '').trim();
+      const status = document.getElementById('estDetectStatus');
+      if (!raw) {
+        if (status) status.textContent = 'Ketik contoh menu terlebih dahulu.';
+        return;
+      }
+      const t = raw.toLowerCase();
+      const found = [];
+
+      // 1. Deteksi Karbo
+      const carbRules = [
+        ['nasi_putih_dingin', /nasi\s*(putih)?\s*dingin/],
+        ['nasi_hitam', /nasi\s*hitam/],
+        ['nasi_merah', /nasi\s*merah|n\.merah/],
+        ['nasi_putih_pulen', /nasi\s*putih|nasi\s*pulen|\bnasi\b/],
+        ['kentang_kukus', /kentang|kt\./],
+        ['ubi_kukus', /\bubi\b/],
+        ['oat_matang', /\boat\b|oatmeal/]
+      ];
+      for (const [id, rx] of carbRules) {
+        if (rx.test(t)) {
+          document.getElementById('estCarbId').value = id;
+          found.push(FOOD_CAL_DB.carbs.find(c => c.id === id)?.name.split(' (')[0] || id);
+          // Deteksi satuan/takaran karbo bila ada
+          const mGram = t.match(/(\d+(?:[.,]\d+)?)\s*(?:g|gr|gram)\b/);
+          const mCentong = t.match(/(\d+(?:[.,]\d+)?|setengah|½)\s*centong/);
+          const mGenggam = t.match(/(\d+(?:[.,]\d+)?|setengah|½)\s*genggam/);
+          const mSdm = t.match(/(\d+(?:[.,]\d+)?)\s*(?:sdm|sendok\s*makan|sendok)/);
+          if (mCentong) {
+            const q = (mCentong[1] === 'setengah' || mCentong[1] === '½') ? 0.5 : parseFloat(mCentong[1].replace(',', '.'));
+            pickUnitPreset('carb', 'centong', q);
+          } else if (mGenggam) {
+            const q = (mGenggam[1] === 'setengah' || mGenggam[1] === '½') ? 0.5 : parseFloat(mGenggam[1].replace(',', '.'));
+            pickUnitPreset('carb', 'genggam', q);
+          } else if (mSdm) {
+            const q = parseFloat(mSdm[1].replace(',', '.'));
+            pickUnitPreset('carb', 'sdm', q);
+          } else if (mGram) {
+            const g = Math.round(parseFloat(mGram[1].replace(',', '.')));
+            document.getElementById('estCarbG').value = String(g);
+            onManualGramInput('carb');
+          }
+          break;
+        }
+      }
+
+      // 2. Deteksi Lauk
+      const protRules = [
+        ['putih_telur', /putih\s*telur|p\.telur/],
+        ['telur_puyuh', /telur\s*puyuh|puyuh/],
+        ['telur_ayam', /telur|ceplok|dadar/],
+        ['paha_ayam', /paha\s*ayam|\bpaha\b/],
+        ['dada_ayam', /dada\s*ayam|\bayam\b/],
+        ['ikan_lele', /\blele\b/],
+        ['ikan_kembung', /kembung/],
+        ['tongkol_cakalang', /tongkol|cakalang/],
+        ['ikan_putih', /nila|patin|dori|\bikan\b/],
+        ['udang', /udang/],
+        ['cumi', /cumi/],
+        ['tahu_putih', /\btahu\b/],
+        ['tempe', /tempe/],
+        ['oncom', /oncom/],
+        ['bakso_sapi', /bakso/],
+        ['sosis_ayam', /sosis/],
+        ['sarden_teri', /sarden|\bteri\b/],
+        ['ati_ampela', /\bati\b|ampela|hati/],
+        ['daging_sapi', /sapi|rendang|steak/]
+      ];
+      for (const [id, rx] of protRules) {
+        if (rx.test(t)) {
+          document.getElementById('estProtId').value = id;
+          onProteinChanged();
+          found.push(FOOD_CAL_DB.proteins.find(x => x.id === id)?.name.split(' (')[0] || id);
+          break;
+        }
+      }
+
+      // 3. Deteksi Metode Masak
+      if (/goreng\s*tepung|crispy|krispi|katsu|fried\s*chicken/.test(t)) {
+        document.getElementById('estCookId').value = 'goreng_tepung';
+        found.push('Goreng tepung');
+      } else if (/goreng|balado|penyet/.test(t)) {
+        document.getElementById('estCookId').value = 'goreng';
+        found.push('Goreng');
+      } else if (/tumis|oseng|cah/.test(t)) {
+        document.getElementById('estCookId').value = 'tumis_minim';
+        found.push('Tumis minim');
+      } else if (/air\s*fry|airfryer/.test(t)) {
+        document.getElementById('estCookId').value = 'air_fryer';
+        found.push('Air-fryer');
+      } else if (/rebus|kukus|pepes|panggang|bakar|bening|sup|sop/.test(t)) {
+        document.getElementById('estCookId').value = 'rebus_kukus';
+        found.push('Rebus/kukus');
+      }
+
+      // 4. Deteksi Sayur
+      const vegRules = [
+        ['labu_siam', /labu\s*siam|\blabu\b/],
+        ['oyong', /oyong|gambas/],
+        ['sawi_putih', /sawi|pokcoy|pakcoy/],
+        ['brokoli', /brokoli/],
+        ['wortel', /wortel/],
+        ['buncis', /buncis|kacang\s*panjang/],
+        ['kol_kubis', /\bkol\b|kubis/],
+        ['bayam', /bayam/],
+        ['kangkung', /kangkung/],
+        ['tauge', /tauge|toge|kecambah/],
+        ['terong', /terong/],
+        ['tomat', /tomat/],
+        ['timun', /timun/],
+        ['selada', /selada|lalap/],
+        ['daun_singkong', /daun\s*singkong/],
+        ['jagung_manis', /jagung/],
+        ['jamur_tiram', /jamur/],
+        ['sayur_asem', /sayur\s*asem/],
+        ['sayur_tumis', /tumis\s*sayur|oseng\s*sayur/]
+      ];
+      for (const [id, rx] of vegRules) {
+        if (rx.test(t)) {
+          document.getElementById('estVegId').value = id;
+          onVegChanged();
+          found.push(FOOD_CAL_DB.vegs.find(x => x.id === id)?.name.split(' (')[0] || id);
+          break;
+        }
+      }
+
+      // 5. Deteksi Bumbu
+      const seasonMap = [
+        ['garam_rempah', /garam|rempah|kunyit|jahe/],
+        ['penyedap', /penyedap|kaldu|royco|masako|micin|\bmsg\b/],
+        ['kecap_manis', /kecap/],
+        ['saus_tiram', /saus\s*tiram|teriyaki/],
+        ['sambal_kemasan', /sambal|saus\s*sambal/],
+        ['santan_encer', /santan|opor|gulai|curry|kari/]
+      ];
+      let matchedSeason = false;
+      document.querySelectorAll('.est-seasoning-cb').forEach(cb => {
+        const rule = seasonMap.find(([sid]) => sid === cb.value);
+        if (rule && rule[1].test(t)) {
+          cb.checked = true;
+          matchedSeason = true;
+        } else if (rule && cb.value !== 'garam_rempah') {
+          cb.checked = false;
+        }
+      });
+      if (matchedSeason) {
+        const garamCb = document.querySelector('.est-seasoning-cb[value="garam_rempah"]');
+        if (garamCb && !/garam/.test(t)) garamCb.checked = false;
+        found.push('Bumbu terdeteksi');
+      }
+
+      updateMealEstimatorPreview();
+      if (status) {
+        status.textContent = found.length
+          ? `Terdeteksi: ${found.join(' · ')}. Cek kembali gramasi/metode di bawah.`
+          : 'Belum ada kata kunci cocok — pilih manual atau pakai "+ Kustom".';
+      }
+    }
+
+    function readMealEstimatorState() {
+      const carbId = document.getElementById('estCarbId')?.value || 'none';
+      const carbG = Number(document.getElementById('estCarbG')?.value || 0);
+      const proteinId = document.getElementById('estProtId')?.value || 'none';
+      const proteinG = Number(document.getElementById('estProtG')?.value || 0);
+      const cookId = document.getElementById('estCookId')?.value || 'rebus_kukus';
+      const vegId = document.getElementById('estVegId')?.value || 'none';
+      const vegG = Number(document.getElementById('estVegG')?.value || 0);
+      const seasoningIds = Array.from(document.querySelectorAll('.est-seasoning-cb:checked')).map(el => el.value);
+      const customProtName = document.getElementById('customProtName')?.value || '';
+      const customProtKcal = Number(document.getElementById('customProtKcal')?.value || 150);
+      const customVegName = document.getElementById('customVegName')?.value || '';
+      const customVegKcal = Number(document.getElementById('customVegKcal')?.value || 30);
+      const res = estimateMealComposition({ carbId, carbG, proteinId, proteinG, cookId, seasoningIds, vegId, vegG, customProtName, customProtKcal, customVegName, customVegKcal });
+      const fmtUnit = (kind, grams) => {
+        const ids = getUnitIdsForKind(kind);
+        const uId = document.getElementById(ids.u)?.value || 'gram';
+        const qty = Number(document.getElementById(ids.q)?.value || 0);
+        const uObj = (FOOD_PORTION_UNITS[kind] || []).find(x => x.id === uId);
+        if (uObj && uObj.id !== 'gram' && qty > 0) {
+          return `${qty} ${uObj.name.split(' (')[0]} ≈ ${grams} g`;
+        }
+        return `${grams} g`;
+      };
+      const parts = [];
+      if (res.carb.id !== 'none' && carbG > 0) parts.push(`${res.carb.name} (${fmtUnit('carb', carbG)})`);
+      if (res.prot.id !== 'none' && proteinG > 0) parts.push(`${res.prot.name} (${fmtUnit('protein', proteinG)}, ${res.cook.name.split(' (')[0]})`);
+      const selSeasonings = seasoningIds.map(id => FOOD_CAL_DB.seasonings.find(s => s.id === id)).filter(Boolean);
+      if (selSeasonings.length) parts.push(selSeasonings.map(s => s.name.split(' (')[0]).join(', '));
+      if (res.veg.id !== 'none' && vegG > 0) parts.push(`${res.veg.name.split(' (')[0]} (${fmtUnit('veg', vegG)})`);
+      res.summaryText = parts.join(' + ') || 'Menu kustom';
+      return res;
+    }
+
+    function updateMealEstimatorPreview() {
+      const box = document.getElementById('estMealBreakdown');
+      if (!box) return;
+      const res = readMealEstimatorState();
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <span class="font-bold text-[#1F2A28] dark:text-slate-100">Total Estimasi: <span class="text-brand-teal dark:text-emerald-300 tabular-nums text-xs">${res.totalKcal} kkal</span></span>
+          <span class="text-[10px] text-[#526360] dark:text-slate-400">Ref: TKPI Kemenkes · APJCN 2015 · USDA</span>
+        </div>
+        <div class="text-[10px] text-[#526360] dark:text-slate-300 tabular-nums">
+          Karbo: <strong>${res.carbKcal}</strong> · Lauk dasar: <strong>${res.proteinBaseKcal}</strong> · Metode masak (+minyak): <strong>+${res.cookOilKcal}</strong> · Bumbu: <strong>+${res.seasoningKcal}</strong> · Sayur: <strong>${res.vegKcal}</strong>
+        </div>
+        ${res.carb && res.carb.id === 'nasi_putih_dingin' ? '<div class="text-[10px] text-sky-700 dark:text-sky-300">Nasi putih dingin (24 jam 4°C) menaikkan pati resisten: kalori terhitung ±4% lebih rendah &amp; lonjakan gula darah lebih landai dibanding nasi pulen hangat.</div>' : ''}
+        ${res.cookOilKcal >= 70 ? '<div class="text-[10px] text-amberwarm dark:text-amber-300">Tips: Metode goreng menambah minyak terserap cukup tinggi — terutama pada tahu &amp; tempe yang berpori.</div>' : ''}
+      `;
+    }
+
+    function applyEstimatedMealToInputs() {
+      const res = readMealEstimatorState();
+      const cb = document.getElementById('editMealIsIF');
+      const ta = document.getElementById('editMealTextInp');
+      const calInp = document.getElementById('editMealCalInp');
+      if (cb && cb.checked) cb.checked = false;
+      if (ta) ta.value = res.summaryText;
+      if (calInp) {
+        calInp.readOnly = false;
+        calInp.classList.remove('opacity-70');
+        calInp.value = String(res.totalKcal);
+      }
+      showToast(`Estimasi ${res.totalKcal} kkal dimasukkan ke kolom menu.`);
+    }
+
+    function toggleIFInModal(checked, defaultCal) {
+      const calInp = document.getElementById('editMealCalInp');
+      const ta = document.getElementById('editMealTextInp');
+      if (checked) {
+        if (calInp) {
+          calInp.value = '0';
+          calInp.readOnly = true;
+          calInp.classList.add('opacity-70');
+        }
+        if (ta && !ta.value.trim()) ta.value = 'Air putih hangat / dingin';
+      } else {
+        if (calInp) {
+          calInp.readOnly = false;
+          calInp.classList.remove('opacity-70');
+          if (calInp.value === '0') calInp.value = '';
+          calInp.placeholder = `Kosongkan untuk pakai acuan (±${defaultCal} kkal)`;
+        }
+      }
+    }
+
+    function pickIFOption(text) {
+      const cb = document.getElementById('editMealIsIF');
+      const ta = document.getElementById('editMealTextInp');
+      const calInp = document.getElementById('editMealCalInp');
+      if (cb) cb.checked = true;
+      if (ta) ta.value = text;
+      if (calInp) {
+        calInp.value = '0';
+        calInp.readOnly = true;
+        calInp.classList.add('opacity-70');
+      }
+    }
+
+    function pickSafeMealSwap(text) {
+      const cb = document.getElementById('editMealIsIF');
+      const ta = document.getElementById('editMealTextInp');
+      const calInp = document.getElementById('editMealCalInp');
+      if (cb && cb.checked) {
+        cb.checked = false;
+        if (calInp) {
+          calInp.readOnly = false;
+          calInp.classList.remove('opacity-70');
+          if (calInp.value === '0') calInp.value = '';
+        }
+      }
+      if (ta) ta.value = text;
+    }
+
+    function saveCustomMeal(slotIdx) {
+      const isIF = !!(document.getElementById('editMealIsIF') && document.getElementById('editMealIsIF').checked);
+      const rawText = (document.getElementById('editMealTextInp').value || '').trim();
+      const text = rawText || (isIF ? 'Air putih hangat / dingin' : '');
+      const calRaw = (document.getElementById('editMealCalInp').value || '').trim();
+      if (!text) { showToast('Teks menu tidak boleh kosong.'); return; }
+      updateLog(selectedDate, l => {
+        if (!l.customMeals || typeof l.customMeals !== 'object') l.customMeals = {};
+        l.customMeals[String(slotIdx)] = {
+          text,
+          isIF,
+          customCal: isIF ? 0 : (calRaw !== '' ? Math.max(0, Math.round(Number(calRaw))) : '')
+        };
+      });
+      closeModal();
+      showToast(isIF ? 'Mode Intermittent (0 kkal) disimpan & terakumulasi.' : 'Menu hari ini berhasil diperbarui & tersimpan lokal.');
+      renderToday();
+    }
+
+    function resetCustomMeal(slotIdx) {
+      updateLog(selectedDate, l => {
+        if (l.customMeals) delete l.customMeals[String(slotIdx)];
+      });
+      closeModal();
+      showToast('Menu dikembalikan ke rekomendasi awal.');
+      renderToday();
+    }
+
     function toggleSwapMeals() {
       updateLog(selectedDate, l => { l.swapped = !l.swapped; });
       showToast('Posisi menu siang & malam ditukar.');
@@ -2077,7 +3444,8 @@
         const log = getLog(ds);
         const ram = isRamadanDate(ds, log);
         const sp = SPECIAL_DAYS[ds];
-        const meals = getMealPlanForDate(ds);
+        const baseMeals = getMealPlanForDate(ds);
+        const meals = baseMeals.map((m, mi) => (log.customMeals && log.customMeals[String(mi)] && log.customMeals[String(mi)].text) ? log.customMeals[String(mi)].text : m);
         const score = getDailyCompletionScore(ds);
         const isSel = ds === selectedDate;
         return `
@@ -2373,6 +3741,33 @@
               <div class="mt-1 font-extrabold text-sm tabular-nums text-brand-teal dark:text-emerald-300">${getActiveNutrition(false).expectedLossKgPerWeek} kg/mgg</div>
             </div>
           </div>
+
+          ${(() => {
+            const curW = (getLatestMeasurement('weight')?.value ?? state.profile.startWeight);
+            const rec = SF_ENGINE.recommendDeficitByWeight({
+              sex: state.profile.gender === 'P' ? 'female' : 'male',
+              weightKg: curW,
+              heightCm: state.profile.heightCm,
+              ageYears: state.profile.ageYears,
+              activityFactor: state.profile.activityFactor
+            });
+            const isMatched = Number(state.profile.safeDeficitKcal) === rec.recommendedDeficit;
+            return `
+              <div class="p-3 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+                <div class="space-y-0.5">
+                  <div class="font-bold text-sky-900 dark:text-sky-200">
+                    Rekomendasi Defisit Opsional (IMT ${rec.bmi} · BB ${curW} kg): <span class="tabular-nums">${rec.recommendedDeficit} kkal/hr</span>
+                    <span class="font-normal text-sky-800/80 dark:text-sky-300/80">(${escapeHtml(rec.tierLabel)}, rentang ${escapeHtml(rec.rangeText)})</span>
+                  </div>
+                  <div class="text-sky-800/90 dark:text-sky-300/90">${escapeHtml(rec.rationale)} Lantai aman: ${rec.floorKcal} kkal/hr.</div>
+                  <div class="text-[10px] text-sky-700/80 dark:text-sky-400/80">${escapeHtml(rec.sourceLabel)}</div>
+                </div>
+                <button type="button" onclick="applyRecommendedDeficit(${rec.recommendedDeficit})"
+                  class="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition ${isMatched ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60' : 'bg-sky-700 hover:bg-sky-800 text-white'}">
+                  ${isMatched ? '✓ Sesuai Rekomendasi' : `Terapkan ${rec.recommendedDeficit} kkal`}
+                </button>
+              </div>`;
+          })()}
 
           ${getActiveNutrition(false).deficitWarning ? `
             <div class="p-2.5 rounded-xl bg-redmuted-soft dark:bg-red-950/40 border border-redmuted/30 text-[11px] font-semibold text-redmuted dark:text-red-300">
@@ -3465,6 +4860,9 @@
                 <div>
                   <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1">Defisit Aman (kkal/hr)</label>
                   <input id="profDeficit" type="number" step="50" min="0" max="1200" value="${escapeHtml(p.safeDeficitKcal ?? 600)}" class="w-full px-3 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm tabular-nums" />
+                  <button type="button" onclick="applyRecommendedDeficitInProfile()" class="mt-1 text-[10px] font-bold text-sky-700 dark:text-sky-300 hover:underline">
+                    Pakai rekomendasi literatur berbasis BB
+                  </button>
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1">Protein (g/kg BB target)</label>
@@ -3512,6 +4910,49 @@
             <div class="bg-amberwarm-soft dark:bg-amber-950/30 rounded-2xl p-4 border border-amberwarm/35 text-xs space-y-1.5 text-[#1F2A28] dark:text-amber-100">
               <div class="font-bold text-amberwarm dark:text-amber-300">Catatan Medis Penting</div>
               <p class="leading-relaxed">Aplikasi ini disusun sebagai alat bantu edukasi gizi dan monitoring mandiri berdasarkan <strong>Buku Panduan Meal Prep 2027</strong>. Aplikasi ini <strong>bukan pengganti</strong> diagnosis, resep, atau pengawasan dokter spesialis (Saraf/Ortopedi/Penyakit Dalam), Sp.GK, maupun ahli gizi (RD).</p>
+            </div>
+
+            <!-- Panel PWA, Memori Lokal & Update Minim Kuota -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-brand-rule/60 dark:border-slate-800 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-extrabold text-sm sm:text-base text-brand-teal dark:text-emerald-400">Shortcut Layar Utama &amp; Hemat Kuota</h2>
+                <span class="px-2 py-0.5 rounded-full bg-brand-mint dark:bg-slate-800 text-[10px] font-bold text-brand-teal dark:text-emerald-300">v${APP_VERSION}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-brand-tint dark:bg-slate-800/60 border border-brand-rule/40 dark:border-slate-700">
+                  <div class="text-[10px] text-[#526360] dark:text-slate-400">Memori HP Terpakai</div>
+                  <div class="font-extrabold tabular-nums mt-0.5">${getLocalStorageSizeKB()} KB <span class="font-normal text-[10px]">(lokal)</span></div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-brand-tint dark:bg-slate-800/60 border border-brand-rule/40 dark:border-slate-700">
+                  <div class="text-[10px] text-[#526360] dark:text-slate-400">Catatan Lokal</div>
+                  <div class="font-extrabold tabular-nums mt-0.5">${(state.quickNotes || []).length} catatan</div>
+                </div>
+              </div>
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-brand-mint/50 dark:bg-slate-800/60 border border-brand-rule/40 dark:border-slate-700 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-[#1F2A28] dark:text-white">Mode Hemat Kuota &amp; Baterai</div>
+                  <div class="text-[10px] text-[#526360] dark:text-slate-400">Matikan animasi &amp; utamakan cache offline lokal</div>
+                </div>
+                <input type="checkbox" ${state.dataSaverMode ? 'checked' : ''} onchange="toggleDataSaver(this.checked)" class="w-5 h-5 accent-brand-teal shrink-0" />
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button onclick="openInstallModal()" class="py-2.5 px-3 rounded-xl bg-brand-teal text-white text-xs font-bold">Pasang ke Layar HP</button>
+                <button onclick="checkLightweightUpdate()" class="py-2.5 px-3 rounded-xl bg-brand-mint dark:bg-slate-800 text-brand-teal dark:text-emerald-300 text-xs font-bold">Cek Update Ringan</button>
+              </div>
+              <p class="text-[10px] text-[#526360] dark:text-slate-400">Saat di-hosting dengan file pendamping <code>manifest.json</code> &amp; <code>sw.js</code>, aplikasi berjalan <em>cache-first</em> sehingga pembaruan hanya mengunduh file yang berubah (hemat kuota).</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-brand-rule/60 dark:border-slate-800 shadow-sm flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-brand-teal dark:text-emerald-400">Status Akun &amp; Verifikasi</div>
+                <div class="text-[11px] text-[#526360] dark:text-slate-400 truncate">
+                  ${state.auth.isDemo ? 'Mode Demo Cepat' : escapeHtml(state.auth.currentIdentifier || 'Lokal')} · ${state.auth.isVerified ? 'Data Terverifikasi ✓' : 'Belum diverifikasi'}
+                </div>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="openVerifyFlow()" class="px-3 py-1.5 rounded-xl bg-brand-mint dark:bg-slate-800 text-brand-teal dark:text-emerald-300 text-[11px] font-bold">Ubah/Verif</button>
+                <button onclick="logoutToLanding()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-[#526360] dark:text-slate-300 text-[11px] font-bold">Keluar</button>
+              </div>
             </div>
 
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-redmuted/25 dark:border-red-900/60 shadow-sm flex items-center justify-between gap-3">
@@ -3629,6 +5070,8 @@
           ...parsed,
           profile: { ...def.profile, ...(parsed.profile || {}) },
           labs: { ...def.labs, ...(parsed.labs || {}) },
+          quickNotes: Array.isArray(parsed.quickNotes) ? parsed.quickNotes : [],
+          dataSaverMode: !!parsed.dataSaverMode,
           ui: { ...def.ui, ...(parsed.ui || {}) }
         };
         saveState();
@@ -3675,8 +5118,538 @@
       openModal('Tanda Bahaya: Kapan Harus ke Dokter?', body, '<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-brand-teal text-white text-xs font-bold">Mengerti</button>');
     }
 
+
     /* -------------------------------------------------------------------------
-     * 12. INISIALISASI APLIKASI & RESIZE RESPONSIF GRAFIK
+     * 11B. ALUR HOMEPAGE, LOGIN, OTP SIMULASI & VERIFIKASI DATA
+     * ------------------------------------------------------------------------- */
+    let pendingAuth = { id: '', name: '', pin: '', otp: '' };
+
+    function showScreen(screen) {
+      const map = {
+        landing: 'landingView',
+        auth: 'authView',
+        verify: 'verifyView',
+        app: 'appShell'
+      };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (k === screen) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+      if (screen === 'app') {
+        renderNav();
+        renderToday();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAuthView(mode = 'login') {
+      showScreen('auth');
+      setAuthMode(mode);
+    }
+
+    function setAuthError(msg) {
+      const el = document.getElementById('authError');
+      if (!el) return;
+      if (!msg) { el.textContent = ''; el.classList.add('hidden'); }
+      else { el.textContent = msg; el.classList.remove('hidden'); }
+    }
+
+    function setAuthMode(mode) {
+      setAuthError('');
+      const tabL = document.getElementById('authTabLogin');
+      const tabR = document.getElementById('authTabRegister');
+      const fL = document.getElementById('loginForm');
+      const fR = document.getElementById('registerForm');
+      const otp = document.getElementById('otpStep');
+      const tabs = document.getElementById('authModeTabs');
+      const head = document.getElementById('authHeading');
+      const sub = document.getElementById('authSubheading');
+
+      otp.classList.add('hidden');
+      tabs.classList.remove('hidden');
+
+      if (mode === 'register') {
+        tabR.className = 'py-2 rounded-xl transition bg-brand-teal text-white shadow-xs';
+        tabL.className = 'py-2 rounded-xl transition text-[#526360] dark:text-slate-300';
+        fL.classList.add('hidden');
+        fR.classList.remove('hidden');
+        head.textContent = 'Buat Akun Baru';
+        sub.textContent = 'Daftar cepat secara lokal untuk memulai verifikasi data 2027.';
+      } else {
+        tabL.className = 'py-2 rounded-xl transition bg-brand-teal text-white shadow-xs';
+        tabR.className = 'py-2 rounded-xl transition text-[#526360] dark:text-slate-300';
+        fR.classList.add('hidden');
+        fL.classList.remove('hidden');
+        head.textContent = 'Masuk ke Akun Anda';
+        sub.textContent = 'Akses monitoring 365 hari, grafik, dan smart belanja Anda.';
+      }
+    }
+
+    function generateOtpCode() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      setAuthError('');
+      const name = (document.getElementById('regName').value || '').trim();
+      const id = (document.getElementById('regId').value || '').trim().toLowerCase();
+      const pin = (document.getElementById('regPin').value || '').trim();
+      if (name.length < 2) return setAuthError('Nama minimal 2 karakter.');
+      if (id.length < 5) return setAuthError('Masukkan email atau nomor WhatsApp yang valid.');
+      if (pin.length < 4) return setAuthError('PIN / Password minimal 4 karakter.');
+
+      pendingAuth = { id, name, pin, otp: generateOtpCode() };
+      document.getElementById('authModeTabs').classList.add('hidden');
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('otpStep').classList.remove('hidden');
+      document.getElementById('authHeading').textContent = 'Verifikasi Kode OTP';
+      document.getElementById('authSubheading').textContent = 'Langkah keamanan simulasi sebelum verifikasi data tubuh.';
+      document.getElementById('otpTargetLabel').textContent = id;
+      document.getElementById('otpCodePreview').textContent = pendingAuth.otp;
+      document.getElementById('otpInput').value = '';
+      showToast(`Kode OTP simulasi: ${pendingAuth.otp}`);
+    }
+
+    function autoFillOtp() {
+      document.getElementById('otpInput').value = pendingAuth.otp || '';
+    }
+
+    function resendOtp() {
+      pendingAuth.otp = generateOtpCode();
+      document.getElementById('otpCodePreview').textContent = pendingAuth.otp;
+      showToast(`Kode OTP baru dikirim: ${pendingAuth.otp}`);
+    }
+
+    function verifyOtpSubmit() {
+      setAuthError('');
+      const entered = (document.getElementById('otpInput').value || '').trim();
+      if (entered !== pendingAuth.otp) {
+        return setAuthError('Kode OTP tidak cocok. Klik "Isi Otomatis" atau cek angka di kotak hijau.');
+      }
+      if (!state.auth.accounts) state.auth.accounts = {};
+      state.auth.accounts[pendingAuth.id] = {
+        name: pendingAuth.name,
+        pin: pendingAuth.pin,
+        verified: true
+      };
+      state.auth.isLoggedIn = true;
+      state.auth.isDemo = false;
+      state.auth.currentIdentifier = pendingAuth.id;
+      state.profile.name = pendingAuth.name;
+      saveState();
+      showToast('Akun terverifikasi! Silakan cek data fisik Anda.');
+      openVerifyFlow();
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      setAuthError('');
+      const id = (document.getElementById('loginId').value || '').trim().toLowerCase();
+      const pin = (document.getElementById('loginPin').value || '').trim();
+      const acc = state.auth.accounts && state.auth.accounts[id];
+      if (!acc) {
+        return setAuthError('Akun belum ditemukan di perangkat ini. Silakan pilih tab "Daftar Baru" atau gunakan "Masuk Demo Cepat".');
+      }
+      if (acc.pin !== pin) {
+        return setAuthError('PIN / Password tidak sesuai.');
+      }
+      state.auth.isLoggedIn = true;
+      state.auth.isDemo = false;
+      state.auth.currentIdentifier = id;
+      state.profile.name = acc.name || state.profile.name;
+      saveState();
+      if (!state.auth.isVerified) {
+        openVerifyFlow();
+      } else {
+        showToast(`Selamat datang kembali, ${state.profile.name}!`);
+        showScreen('app');
+      }
+    }
+
+    function enterDemoMode() {
+      state.auth.isLoggedIn = true;
+      state.auth.isVerified = true;
+      state.auth.isDemo = true;
+      state.auth.currentIdentifier = 'demo@lokal';
+      saveState();
+      showToast('Masuk dalam Mode Demo (data 127 kg • 170 cm).');
+      showScreen('app');
+    }
+
+    function logoutToLanding() {
+      state.auth.isLoggedIn = false;
+      saveState();
+      showToast('Anda keluar ke halaman beranda.');
+      showScreen('landing');
+    }
+
+    function openVerifyFlow() {
+      showScreen('verify');
+      document.getElementById('vName').value = state.profile.name || 'Sahabat Sehat';
+      document.getElementById('vGender').value = state.profile.gender || 'L';
+      document.getElementById('vAge').value = state.profile.ageYears ?? 35;
+      document.getElementById('vHeight').value = state.profile.heightCm ?? 170;
+      document.getElementById('vStartW').value = state.profile.startWeight ?? 127;
+      document.getElementById('vTargetW').value = state.profile.targetWeight ?? 85;
+      document.getElementById('vActivity').value = String(state.profile.activityFactor || 1.2);
+      document.getElementById('vDeficit').value = state.profile.safeDeficitKcal ?? 600;
+      renderVerifyFocusList(state.auth.focusConditions || ['hnp', 'diabetes', 'gout']);
+      goVerifyStep1();
+      updateVerifyPreview();
+    }
+
+    function readVerifyDraft() {
+      return {
+        name: (document.getElementById('vName').value || '').trim(),
+        gender: document.getElementById('vGender').value,
+        ageYears: Number(document.getElementById('vAge').value),
+        heightCm: Number(document.getElementById('vHeight').value),
+        startWeight: Number(document.getElementById('vStartW').value),
+        targetWeight: Number(document.getElementById('vTargetW').value),
+        activityFactor: Number(document.getElementById('vActivity').value),
+        safeDeficitKcal: Number(document.getElementById('vDeficit').value)
+      };
+    }
+
+    function updateVerifyPreview() {
+      const box = document.getElementById('verifyLivePreview');
+      if (!box) return;
+      const d = readVerifyDraft();
+      if (!d.ageYears || !d.heightCm || !d.startWeight) {
+        box.innerHTML = '<span class="text-[#526360]">Lengkapi usia, tinggi, dan berat badan untuk melihat hasil hitung otomatis.</span>';
+        return;
+      }
+      const calc = SF_ENGINE.calculateNutritionTargets({
+        ...state.profile,
+        ...d,
+        currentWeightKg: d.startWeight
+      }, false);
+      const rec = SF_ENGINE.recommendDeficitByWeight({
+        sex: d.gender === 'P' ? 'female' : 'male',
+        weightKg: d.startWeight,
+        heightCm: d.heightCm,
+        ageYears: d.ageYears,
+        activityFactor: d.activityFactor
+      });
+      const recMatched = Number(d.safeDeficitKcal) === rec.recommendedDeficit;
+      box.innerHTML = `
+        <div><strong>Target Otomatis:</strong> <span class="font-extrabold text-brand-teal dark:text-emerald-300 tabular-nums">${calc.dailyTargetKcal} kkal/hr</span> (×${calc.scalingMultiplier.toFixed(2)})</div>
+        <div class="text-[11px] font-semibold text-[#526360] dark:text-slate-300">Protein ±${calc.proteinTargetG} g/hr · Turun ±${calc.expectedLossKgPerWeek} kg/mgg</div>
+        <div class="w-full pt-1.5 mt-1 border-t border-brand-sage/25 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span class="text-[#1F2A28] dark:text-slate-200">
+            <strong>Rekomendasi Opsional (IMT ${rec.bmi}):</strong> ${rec.recommendedDeficit} kkal/hr (${escapeHtml(rec.tierLabel)}) · <span class="text-[#526360] dark:text-slate-400">PNPK Kemenkes 2025 / AHA / CDC</span>
+          </span>
+          <button type="button" onclick="applyRecommendedDeficitInVerify(${rec.recommendedDeficit})"
+            class="px-2.5 py-1 rounded-lg font-bold transition ${recMatched ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300' : 'bg-brand-teal hover:bg-brand-tealDark text-white'}">
+            ${recMatched ? '✓ Dipakai' : `Gunakan ${rec.recommendedDeficit} kkal`}
+          </button>
+        </div>
+        ${calc.deficitWarning ? `<div class="w-full text-[11px] font-bold text-redmuted dark:text-red-300">${escapeHtml(calc.deficitWarning)}</div>` : ''}
+      `;
+    }
+
+    function applyRecommendedDeficit(val) {
+      state.profile.safeDeficitKcal = Math.max(0, Math.min(1000, Math.round(Number(val))));
+      state.profile.autoCalorieMode = true;
+      saveState();
+      showToast(`Rekomendasi defisit ${state.profile.safeDeficitKcal} kkal/hr diterapkan.`);
+      renderAll();
+    }
+
+    function applyRecommendedDeficitInVerify(val) {
+      const inp = document.getElementById('vDeficit');
+      if (inp) inp.value = String(Math.max(0, Math.min(1000, Math.round(Number(val)))));
+      updateVerifyPreview();
+    }
+
+    function applyRecommendedDeficitInProfile() {
+      const g = document.getElementById('profGender')?.value || state.profile.gender;
+      const w = Number(document.getElementById('profStartW')?.value || state.profile.startWeight);
+      const h = Number(document.getElementById('profHeight')?.value || state.profile.heightCm);
+      const a = Number(document.getElementById('profAge')?.value || state.profile.ageYears);
+      const act = Number(document.getElementById('profAct')?.value || state.profile.activityFactor);
+      const rec = SF_ENGINE.recommendDeficitByWeight({
+        sex: g === 'P' ? 'female' : 'male',
+        weightKg: w,
+        heightCm: h,
+        ageYears: a,
+        activityFactor: act
+      });
+      const defInp = document.getElementById('profDeficit');
+      if (defInp) defInp.value = String(rec.recommendedDeficit);
+      showToast(`Saran literatur (IMT ${rec.bmi}): ${rec.recommendedDeficit} kkal/hr.`);
+    }
+
+
+    function renderVerifyFocusList(selectedIds = []) {
+      const box = document.getElementById('verifyFocusContainer');
+      if (!box) return;
+      const groups = {};
+      OBESITY_FOCUS_CATALOG.forEach(item => {
+        if (!groups[item.cat]) groups[item.cat] = [];
+        groups[item.cat].push(item);
+      });
+      box.innerHTML = Object.entries(groups).map(([cat, items]) => `
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wide text-brand-teal dark:text-emerald-400">${escapeHtml(cat)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${items.map(it => {
+              const checked = selectedIds.includes(it.id) ? 'checked' : '';
+              return `
+                <label class="flex items-start gap-2 p-2 rounded-xl bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 cursor-pointer hover:border-brand-sage transition">
+                  <input type="checkbox" class="vf-dynamic-check mt-0.5 accent-brand-teal shrink-0" value="${it.id}" ${checked} />
+                  <span class="min-w-0 leading-tight">
+                    <span class="block text-[11px] font-bold text-[#1F2A28] dark:text-slate-100">${escapeHtml(it.label)}</span>
+                    <span class="block text-[9.5px] text-[#526360] dark:text-slate-400 mt-0.5">${escapeHtml(it.tip)}</span>
+                  </span>
+                </label>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function getSelectedVerifyFocusIds() {
+      return Array.from(document.querySelectorAll('.vf-dynamic-check:checked')).map(el => el.value);
+    }
+
+    function goVerifyStep1() {
+      document.getElementById('verifyStep1').classList.remove('hidden');
+      document.getElementById('verifyStep2').classList.add('hidden');
+      document.getElementById('verifyStepLabel').textContent = 'Langkah 1 dari 2';
+      document.getElementById('verifyProgressBar').style.width = '50%';
+      document.getElementById('verifyError').classList.add('hidden');
+    }
+
+    function goVerifyStep2() {
+      const err = document.getElementById('verifyError');
+      const d = readVerifyDraft();
+      if (d.name.length < 2) { err.textContent = 'Nama panggilan minimal 2 karakter.'; err.classList.remove('hidden'); return; }
+      if (d.ageYears < 18 || d.ageYears > 95) { err.textContent = 'Usia harus berada di rentang 18–95 tahun.'; err.classList.remove('hidden'); return; }
+      if (d.heightCm < 120 || d.heightCm > 220) { err.textContent = 'Tinggi badan harus berada di rentang 120–220 cm.'; err.classList.remove('hidden'); return; }
+      if (d.startWeight < 40 || d.startWeight > 250) { err.textContent = 'Berat badan awal harus 40–250 kg.'; err.classList.remove('hidden'); return; }
+      if (d.targetWeight < 40 || d.targetWeight > 220) { err.textContent = 'Target berat badan harus 40–220 kg.'; err.classList.remove('hidden'); return; }
+      if (d.safeDeficitKcal > 1000) { err.textContent = 'HARD_LOCK: Defisit > 1.000 kkal/hari tidak diizinkan tanpa pengawasan dokter. Turunkan ke 500–750 kkal/hari.'; err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+
+      const calc = SF_ENGINE.calculateNutritionTargets({
+        ...state.profile,
+        ...d,
+        currentWeightKg: d.startWeight
+      }, false);
+      const estMonthlyBudget = Math.round((state.budget.baseMonthlyFoodIdrAt1500 || 1240000) * calc.scalingMultiplier);
+      const bmi = calculateBMI(d.startWeight, d.heightCm);
+
+      document.getElementById('verifySummaryCard').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700">
+            <div class="text-[10px] text-[#526360] dark:text-slate-400">Nama / JK</div>
+            <div class="font-extrabold mt-0.5 truncate">${escapeHtml(d.name)} (${d.gender === 'P' ? 'P' : 'L'})</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700">
+            <div class="text-[10px] text-[#526360] dark:text-slate-400">IMT Awal (Asia)</div>
+            <div class="font-extrabold mt-0.5 tabular-nums">${bmi ? bmi.toFixed(1) : '-'} (${getBMILabel(bmi).label})</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-brand-teal text-white">
+            <div class="text-[10px] text-white/80">Target Kalori</div>
+            <div class="font-extrabold mt-0.5 tabular-nums">${calc.dailyTargetKcal} kkal (×${calc.scalingMultiplier.toFixed(2)})</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700">
+            <div class="text-[10px] text-[#526360] dark:text-slate-400">Target Protein</div>
+            <div class="font-extrabold mt-0.5 tabular-nums">${calc.proteinTargetG} g / hari</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700">
+            <div class="text-[10px] text-[#526360] dark:text-slate-400">Laju Aman</div>
+            <div class="font-extrabold mt-0.5 tabular-nums">±${calc.expectedLossKgPerWeek} kg / mgg</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300/60 dark:border-emerald-800">
+            <div class="text-[10px] text-emerald-800 dark:text-emerald-300">Est. Makan Bulanan</div>
+            <div class="font-extrabold mt-0.5 tabular-nums text-emerald-800 dark:text-emerald-300">${SF_ENGINE.formatRupiah(estMonthlyBudget)}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-brand-mint/60 dark:bg-slate-800/70 border border-brand-rule/50 dark:border-slate-700 text-xs flex flex-wrap justify-between gap-2">
+          <span><strong>Sarapan:</strong> ${calc.slotKcalBreakdown.sarapan} kkal</span>
+          <span><strong>Siang:</strong> ${calc.slotKcalBreakdown.makan_siang} kkal</span>
+          <span><strong>Camilan:</strong> ${calc.slotKcalBreakdown.camilan_sore} kkal</span>
+          <span><strong>Malam:</strong> ${calc.slotKcalBreakdown.makan_malam} kkal</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-brand-tint dark:bg-slate-800/70 border border-brand-rule/50 dark:border-slate-700 text-xs space-y-1.5">
+          <div class="font-bold text-brand-teal dark:text-emerald-400">Fokus Pemantauan Dipilih (${getSelectedVerifyFocusIds().length})</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${getSelectedVerifyFocusIds().map(id => {
+              const found = OBESITY_FOCUS_CATALOG.find(x => x.id === id);
+              return found ? `<span class="px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-brand-rule/60 dark:border-slate-700 text-[10px] font-semibold">${escapeHtml(found.label)}</span>` : '';
+            }).join('') || '<span class="text-[11px] text-[#526360]">Belum ada fokus dipilih.</span>'}
+          </div>
+        </div>
+      `;
+      document.getElementById('verifyStep2Error').classList.add('hidden');
+      document.getElementById('verifyStep1').classList.add('hidden');
+      document.getElementById('verifyStep2').classList.remove('hidden');
+      document.getElementById('verifyStepLabel').textContent = 'Langkah 2 dari 2';
+      document.getElementById('verifyProgressBar').style.width = '100%';
+    }
+
+    function completeVerificationAndEnter() {
+      const consent = document.getElementById('verifyConsentCheck').checked;
+      const err2 = document.getElementById('verifyStep2Error');
+      if (!consent) {
+        err2.textContent = 'Centang kotak persetujuan & disclaimer medis untuk melanjutkan.';
+        err2.classList.remove('hidden');
+        return;
+      }
+      const d = readVerifyDraft();
+      const fc = getSelectedVerifyFocusIds();
+
+      state.profile.name = d.name;
+      state.profile.gender = d.gender;
+      state.profile.ageYears = d.ageYears;
+      state.profile.heightCm = d.heightCm;
+      state.profile.startWeight = d.startWeight;
+      state.profile.targetWeight = d.targetWeight;
+      state.profile.lastCalibratedWeightKg = d.startWeight;
+      state.profile.activityFactor = d.activityFactor;
+      state.profile.safeDeficitKcal = d.safeDeficitKcal;
+      state.profile.autoCalorieMode = true;
+      const calc = getActiveNutrition(false);
+      state.profile.targetCalories = calc.dailyTargetKcal;
+
+      state.auth.focusConditions = fc;
+      state.auth.isVerified = true;
+      state.auth.isLoggedIn = true;
+      state.auth.verifiedAt = new Date().toISOString();
+      saveState();
+
+      showToast(`Verifikasi selesai! Selamat datang, ${d.name}.`);
+      showScreen('app');
+    }
+
+
+    /* -------------------------------------------------------------------------
+     * 11C. CATATAN CEPAT LOKAL, PWA HOME SCREEN & UPDATE MINIM KUOTA
+     * ------------------------------------------------------------------------- */
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function addQuickNote() {
+      const inp = document.getElementById('quickNoteInput');
+      if (!inp) return;
+      const text = (inp.value || '').trim();
+      if (!text) { showToast('Tulis catatan terlebih dahulu.'); return; }
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      if (!Array.isArray(state.quickNotes)) state.quickNotes = [];
+      state.quickNotes.unshift({
+        id: 'n_' + Date.now(),
+        date: toDateStr(now),
+        time,
+        text
+      });
+      saveState();
+      inp.value = '';
+      showToast('Catatan tersimpan di memori HP!');
+      renderToday();
+    }
+
+    function deleteQuickNote(id) {
+      state.quickNotes = (state.quickNotes || []).filter(n => n.id !== id);
+      saveState();
+      showToast('Catatan dihapus.');
+      renderToday();
+    }
+
+    function getLocalStorageSizeKB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || '';
+        return (new Blob([raw]).size / 1024).toFixed(1);
+      } catch (e) {
+        return '0.0';
+      }
+    }
+
+    function toggleDataSaver(flag) {
+      state.dataSaverMode = !!flag;
+      saveState();
+      applyTheme();
+      showToast(state.dataSaverMode ? 'Mode Hemat Kuota aktif.' : 'Mode normal aktif.');
+    }
+
+    function triggerNativeInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(choice => {
+          if (choice.outcome === 'accepted') showToast('Aplikasi dipasang ke layar utama!');
+          deferredInstallPrompt = null;
+          closeModal();
+        }).catch(() => {});
+      } else {
+        showToast('Ikuti panduan 3 langkah di atas untuk memasang ke layar utama.');
+      }
+    }
+
+    function openInstallModal() {
+      const hasNative = !!deferredInstallPrompt;
+      const body = `
+        <p class="text-xs text-[#526360] dark:text-slate-300 leading-relaxed">Pasang <strong>Meal Prep &amp; Frugal 2027</strong> sebagai ikon aplikasi langsung di halaman utama HP Anda (layar penuh tanpa address bar, hemat kuota):</p>
+        ${hasNative ? `<button onclick="triggerNativeInstall()" class="w-full py-2.5 rounded-xl bg-brand-teal text-white text-xs font-bold shadow-sm">Pasang Sekarang (Otomatis)</button>` : ''}
+        <div class="p-3 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700 text-xs space-y-1.5">
+          <div class="font-bold text-brand-teal dark:text-emerald-400">Android (Google Chrome / Edge)</div>
+          <ol class="list-decimal pl-4 space-y-1 text-[#1F2A28] dark:text-slate-200">
+            <li>Buka tautan Vercel aplikasi Anda di Chrome.</li>
+            <li>Ketuk menu <strong>⋮ (titik tiga)</strong> di kanan atas.</li>
+            <li>Pilih <strong>Tambahkan ke layar utama / Instal aplikasi</strong>.</li>
+          </ol>
+        </div>
+        <div class="p-3 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/50 dark:border-slate-700 text-xs space-y-1.5">
+          <div class="font-bold text-brand-teal dark:text-emerald-400">iPhone / iPad (Safari)</div>
+          <ol class="list-decimal pl-4 space-y-1 text-[#1F2A28] dark:text-slate-200">
+            <li>Buka tautan Vercel di <strong>Safari</strong>.</li>
+            <li>Ketuk ikon <strong>Bagikan (Share)</strong> di bagian bawah.</li>
+            <li>Pilih <strong>Add to Home Screen</strong> lalu ketuk <strong>Add</strong>.</li>
+          </ol>
+        </div>
+      `;
+      openModal('Pasang ke Layar Utama HP', body, '<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-brand-teal text-white text-xs font-bold">Mengerti</button>');
+    }
+
+    function checkLightweightUpdate() {
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.getRegistration().then(reg => {
+            if (reg) {
+              reg.update().then(() => {
+                showToast(`Sudah versi terbaru (v${APP_VERSION}) — cache hemat kuota aktif.`);
+              }).catch(() => {
+                showToast(`Versi aktif: v${APP_VERSION}.`);
+              });
+            } else {
+              showToast(`Versi aktif: v${APP_VERSION} (mode mandiri lokal).`);
+            }
+          });
+          return;
+        }
+      } catch (e) {}
+      showToast(`Versi aktif: v${APP_VERSION} — data aman di memori HP.`);
+    }
+
+    // Daftarkan Service Worker ringan jika di-host di HTTPS (GitHub -> Vercel)
+    try {
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    } catch (e) {}
+
+    /* -------------------------------------------------------------------------
+     * 12. INISIALISASI APLIKASI & RESIZE RESPONSIF GRAK
      * ------------------------------------------------------------------------- */
     let resizeTimeout = null;
     window.addEventListener('resize', () => {
@@ -3696,10 +5669,12 @@
         const banner = document.getElementById('storageWarningBanner');
         if (banner) banner.classList.remove('hidden');
       }
-      renderNav();
-      renderToday();
+      if (state.auth && state.auth.isLoggedIn && state.auth.isVerified) {
+        showScreen('app');
+      } else {
+        showScreen('landing');
+      }
     });
   </script>
 </body>
 </html>
-```
