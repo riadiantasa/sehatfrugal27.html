@@ -1,4 +1,3 @@
-```javascript
 /**
  * engine.js — Core Calculation & Safety Rule Engine (ES Module)
  * Aplikasi: Meal Prep, Produktivitas Tubuh & Frugal Living (Basis Buku 2027)
@@ -326,4 +325,3 @@ export function evaluateSafetyAndGatekeeper(log, currentPhase = 1) {
     message: "Aman melanjutkan jadwal olahraga & defisit kalori hari ini.",
   };
 }
-```
