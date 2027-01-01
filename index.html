@@ -1,34 +1,1817 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulasi Meal Prep 2027</title>
+  <title>SehatFrugal 2027 — Meal Prep, Tubuh & Keuangan Rumah Tangga</title>
+  <style>
+    :root {
+      --bg: #f5f7f3;
+      --surface: #ffffff;
+      --surface-alt: #f0f4ee;
+      --border: #dce4da;
+      --text: #1c2b22;
+      --text-muted: #5a6d61;
+      --primary: #1f4d3a;
+      --primary-hover: #173a2b;
+      --primary-soft: #e3eee8;
+      --accent: #c96f28;
+      --accent-soft: #fdf0e4;
+      --info: #1d6fa5;
+      --info-soft: #e6f2fa;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --ok: #217a4d;
+      --ok-soft: #e5f5ec;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(24, 48, 34, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      color: #fff;
+      padding: 20px 16px 16px;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.78rem; opacity: 0.88; margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* Nav Tabs */
+    .tabs {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding: 4px 16px 8px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      position: relative;
+      z-index: 30;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 12px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(31, 77, 58, 0.22);
+    }
+
+    /* Container */
+    main {
+      max-width: 1120px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Grid & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; color: var(--primary); }
+    .card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; }
+    .subtitle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    /* KPI Cards */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 600; }
+    .kpi .value { font-size: 1.45rem; font-weight: 800; color: var(--primary); margin: 4px 0 2px; }
+    .kpi .hint { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Forms & Controls */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .field label span.val { color: var(--primary); font-weight: 700; }
+
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      touch-action: pan-x;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    input[type="number"], input[type="text"], input[type="date"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      gap: 10px;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    /* Alerts */
+    .alert {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .alert-ok { background: var(--ok-soft); border-color: #b7e4c7; color: #165235; }
+    .alert-warn { background: var(--accent-soft); border-color: #f3cfa8; color: #7c3f10; }
+    .alert-danger { background: var(--danger-soft); border-color: #f5b7b1; color: #8c2318; }
+    .alert-info { background: var(--info-soft); border-color: #b8daef; color: #134a6e; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-warn { background: var(--accent-soft); color: var(--accent); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+
+    /* Charts */
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .bar-row { margin-bottom: 14px; }
+    .bar-row .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .stacked-bar {
+      display: flex;
+      height: 30px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e9eeea;
+    }
+    .seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: width 0.25s ease;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); background: var(--surface-alt); }
+    td.num, th.num { text-align: right; }
+
+    .inline-input {
+      width: 82px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      margin: 8px 0;
+    }
+    .prep-step {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prep-step.active-step {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Blocking Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      border-top: 6px solid var(--danger);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal h2 { color: var(--danger); font-size: 1.15rem; margin-bottom: 8px; }
+    .modal p { font-size: 0.88rem; margin-bottom: 12px; color: var(--text); }
+
+    .disclaimer {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+    .recipe-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--surface-alt);
+    }
+    .recipe-card h4 { font-size: 0.88rem; margin-bottom: 4px; }
+    .recipe-card p { font-size: 0.76rem; color: var(--text-muted); }
+  </style>
 </head>
-<body style="font-family: sans-serif; padding: 24px; max-width: 600px; margin: auto;">
-  <h1>Tes Koneksi Engine Meal Prep</h1>
-  <div id="hasil">Memuat kalkulator...</div>
+<body>
 
-  <script type="module">
-    import { calculateNutritionTargets, formatRupiah } from "./engine.js";
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SehatFrugal 2027</h1>
+        <p>Meal Prep Terukur • Produktivitas Tubuh Aman HNP • Frugal Living Rumah Tangga</p>
+      </div>
+      <div class="header-actions">
+        <span class="pill-badge tabular" id="headerKcalBadge">1.995 kkal/hari (x1,33)</span>
+        <button class="btn-ghost" id="btnResetAll" title="Kembalikan data contoh awal">Reset Data</button>
+      </div>
+    </div>
+  </header>
 
-    const data = calculateNutritionTargets({
-      sex: "male",
-      ageYears: 35,
-      heightCm: 170,
-      currentWeightKg: 127,
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="tab-calc">1. Kalkulator & Grafik</button>
+    <button type="button" class="tab-btn" data-tab="tab-prep">2. Meal Prep & Kulkas</button>
+    <button type="button" class="tab-btn" data-tab="tab-frugal">3. Belanja & Keuangan</button>
+    <button type="button" class="tab-btn" data-tab="tab-body">4. Tubuh & Safety</button>
+  </nav>
+
+  <main>
+    <!-- ===================== TAB 1: KALKULATOR & GRAFIK ===================== -->
+    <section id="tab-calc" class="tab-panel active">
+      <div class="grid-4" style="margin-bottom: 16px;">
+        <div class="kpi">
+          <div class="label">Target Kalori / Hari</div>
+          <div class="value tabular" id="kpiTargetKcal">1.995</div>
+          <div class="hint tabular" id="kpiTdeeHint">TDEE 2.595 − defisit 600</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Scaling Multiplier</div>
+          <div class="value tabular" id="kpiMultiplier">1,33x</div>
+          <div class="hint tabular" id="kpiDeltaPct">+33,0% dari acuan 1.500 kkal</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Protein Penjaga Otot</div>
+          <div class="value tabular" id="kpiProtein">111 g</div>
+          <div class="hint" id="kpiProteinHint">1,3 g/kg berat target</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Estimasi Turun / Minggu</div>
+          <div class="value tabular" id="kpiWeeklyLoss">0,55 kg</div>
+          <div class="hint">Aman cegah asam urat</div>
+        </div>
+      </div>
+
+      <div id="deficitAlertBox"></div>
+      <div id="recalAlertBox"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Parameter Biometrik & Defisit</h2>
+          <p class="subtitle">Sesuaikan slider — seluruh porsi makan, belanja, dan grafik berubah otomatis.</p>
+
+          <div class="row-2 field">
+            <div>
+              <label for="inpSex">Jenis Kelamin</label>
+              <select id="inpSex">
+                <option value="male">Pria</option>
+                <option value="female">Wanita</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpAge">Usia (tahun)</label>
+              <input type="number" id="inpAge" min="18" max="80" value="35" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inpWeight">Berat Badan Saat Ini <span class="val tabular" id="valWeight">127 kg</span></label>
+            <input type="range" id="inpWeight" min="50" max="200" step="0.5" value="127" />
+          </div>
+
+          <div class="field">
+            <label for="inpHeight">Tinggi Badan <span class="val tabular" id="valHeight">170 cm</span></label>
+            <input type="range" id="inpHeight" min="140" max="210" step="1" value="170" />
+          </div>
+
+          <div class="row-2 field">
+            <div>
+              <label for="inpBaseline">Baseline Kalibrasi (kg)</label>
+              <input type="number" id="inpBaseline" min="50" max="250" step="0.5" value="127" />
+            </div>
+            <div>
+              <label for="inpTargetWeight">Berat Target (kg)</label>
+              <input type="number" id="inpTargetWeight" min="45" max="150" step="0.5" value="85" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inpActivity">Faktor Aktivitas</label>
+            <select id="inpActivity">
+              <option value="1.2">1,2 — Duduk / minim gerak (Fase awal)</option>
+              <option value="1.375">1,375 — Olahraga ringan 1–3x/minggu</option>
+              <option value="1.55">1,55 — Olahraga sedang 3–5x/minggu</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="inpDeficit">Defisit Aman <span class="val tabular" id="valDeficit">600 kkal/hari</span></label>
+            <input type="range" id="inpDeficit" min="300" max="1100" step="50" value="600" />
+          </div>
+
+          <label class="toggle-row">
+            <span>Mode Ramadan 1448 H (Sahur / Takjil / Buka / Tarawih)</span>
+            <input type="checkbox" id="chkRamadan" />
+          </label>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>A. Kurva Berat & Tinggi ke Target Kalori</h2>
+            <p class="subtitle">Simulasi Mifflin-St Jeor sesuai usia, jenis kelamin, aktivitas & defisit Anda.</p>
+            <div class="svg-wrap" id="chartPanelA"></div>
+            <div class="legend">
+              <span><i class="dot" style="background:#0f5c8a"></i>Tinggi 180 cm</span>
+              <span><i class="dot" style="background:#4da6d6"></i>Tinggi 170 cm</span>
+              <span><i class="dot" style="background:#8a9690"></i>Tinggi 160 cm</span>
+              <span><i class="dot" style="background:#c96f28"></i>Profil Anda</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>B. Pembagian Kalori per Waktu Makan</h2>
+            <p class="subtitle">Perbandingan profil aktif Anda terhadap acuan dasar buku (±1.500 kkal).</p>
+            <div id="chartPanelB"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: MEAL PREP & KULKAS ===================== -->
+    <section id="tab-prep" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Bank Resep Aman & Filter Gout</h2>
+          <p class="subtitle">Resep berstatus <em>hindari</em> otomatis disembunyikan.</p>
+
+          <label class="toggle-row">
+            <span>Aktifkan Mode Asam Urat Akut (<em>gout_flare_mode</em>)</span>
+            <input type="checkbox" id="chkGoutFlare" />
+          </label>
+
+          <div id="recipeList" class="recipe-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>Timer Batch Cooking 90 Menit (Ramah HNP)</h2>
+          <p class="subtitle">Pengingat peregangan mikro muncul otomatis setiap 20 menit.</p>
+
+          <div class="timer-display tabular" id="timerDisplay">90:00</div>
+          <div id="timerBreakAlert"></div>
+
+          <div style="display:flex; gap:8px; justify-content:center; margin-bottom:14px;">
+            <button class="btn btn-primary" id="btnTimerStart">Mulai</button>
+            <button class="btn btn-secondary" id="btnTimerPause">Jeda</button>
+            <button class="btn btn-secondary" id="btnTimerReset">Reset</button>
+          </div>
+
+          <div id="prepStepsList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Pelacak Stok Kulkas (Anti-Food Waste)</h2>
+        <p class="subtitle">Pantau batas simpan chiller/freezer agar tidak ada masakan yang terbuang.</p>
+
+        <div class="row-2" style="grid-template-columns: 2fr 1fr 1fr auto; gap:8px; margin-bottom:14px; align-items:end;">
+          <div>
+            <label style="font-size:0.75rem; font-weight:600;">Nama Batch Masakan</label>
+            <input type="text" id="inpBatchName" placeholder="Mis: Ayam Ungkep Kuning" />
+          </div>
+          <div>
+            <label style="font-size:0.75rem; font-weight:600;">Penyimpanan</label>
+            <select id="inpBatchStorage">
+              <option value="chiller">Chiller (3 hari)</option>
+              <option value="chiller_fish">Chiller Ikan (2 hari)</option>
+              <option value="chiller_egg">Chiller Telur (5 hari)</option>
+              <option value="freezer">Freezer (28 hari)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.75rem; font-weight:600;">Porsi</label>
+            <input type="number" id="inpBatchServings" min="1" max="20" value="3" />
+          </div>
+          <button class="btn btn-primary" id="btnAddBatch">+ Simpan</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Masakan</th>
+                <th>Penyimpanan</th>
+                <th>Porsi</th>
+                <th>Kedaluwarsa</th>
+                <th>Status</th>
+                <th class="num">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="pantryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: BELANJA & FRUGAL LIVING ===================== -->
+    <section id="tab-frugal" class="tab-panel">
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="kpi">
+          <div class="label">Estimasi Belanja Mingguan</div>
+          <div class="value tabular" id="kpiShopEst">Rp 0</div>
+          <div class="hint tabular" id="kpiShopMultiplier">Skala porsi x1,33</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Total Aktual & Selisih</div>
+          <div class="value tabular" id="kpiShopActual">Rp 0</div>
+          <div class="hint tabular" id="kpiShopVariance">Variance Rp 0</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Sisa Anggaran Bulan Ini</div>
+          <div class="value tabular" id="kpiBudgetLeft">Rp 0</div>
+          <div class="hint tabular" id="kpiBudgetLimit">Dari limit Rp 1.800.000</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Daftar Belanja Otomatis (Smart Rounding Pasar)</h2>
+        <p class="subtitle">Kuantitas resep dikalikan <em>scaling multiplier</em> aktif, dikurangi stok kulkas, lalu dibulatkan ke atas sesuai ukuran kemasan pasar. Ubah stok atau harga riil langsung di tabel.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Beli</th>
+                <th>Bahan</th>
+                <th class="num">Butuh Resep</th>
+                <th class="num">Stok Rumah (g)</th>
+                <th class="num">Beli Pasar</th>
+                <th class="num">Harga/Pack (Rp)</th>
+                <th class="num">Subtotal Aktual</th>
+              </tr>
+            </thead>
+            <tbody id="shoppingTableBody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnLogShoppingExpense">Catat Total Belanja ke Pengeluaran</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Proyeksi Penghematan Cost-to-Weight</h2>
+          <p class="subtitle">Turun berat badan secara bertahap ikut mengecilkan porsi dan biaya makan bulanan.</p>
+          <div class="field">
+            <label for="inpBaseMonthlyCost">Acuan Biaya Makan Bulanan (di 1.500 kkal) <span class="val tabular" id="valBaseMonthly">Rp 1.240.000</span></label>
+            <input type="range" id="inpBaseMonthlyCost" min="800000" max="3000000" step="20000" value="1240000" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Profil</th>
+                  <th class="num">Target kkal</th>
+                  <th class="num">Skala</th>
+                  <th class="num">Est. / Bulan</th>
+                  <th class="num">Hemat / Bulan</th>
+                </tr>
+              </thead>
+              <tbody id="projectionTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Pengeluaran Rumah Tangga (Quick-Add)</h2>
+          <p class="subtitle">Catat belanja dapur atau pengeluaran lain dalam ≤ 3 ketukan (tersimpan di browser).</p>
+
+          <div class="row-2 field">
+            <div>
+              <label for="inpMonthlyBudget">Limit Budget / Bln (Rp)</label>
+              <input type="number" id="inpMonthlyBudget" step="50000" value="1800000" />
+            </div>
+            <div>
+              <label for="inpTrxAmount">Nominal (Rp)</label>
+              <input type="number" id="inpTrxAmount" placeholder="50000" step="1000" />
+            </div>
+          </div>
+          <div class="row-2 field">
+            <div>
+              <label for="inpTrxCategory">Kategori</label>
+              <select id="inpTrxCategory">
+                <option value="Belanja Dapur">Belanja Dapur</option>
+                <option value="Protein Segar">Protein Segar</option>
+                <option value="Sayur & Buah">Sayur & Buah</option>
+                <option value="Makan Luar">Makan Luar</option>
+                <option value="Kebutuhan Lain">Kebutuhan Lain</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpTrxNote">Catatan</label>
+              <input type="text" id="inpTrxNote" placeholder="Mis: Telur & sayur pasar" />
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btnAddTrx" style="width:100%; margin-bottom:14px;">+ Catat Pengeluaran</button>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Kategori & Catatan</th>
+                  <th class="num">Nominal</th>
+                  <th class="num"></th>
+                </tr>
+              </thead>
+              <tbody id="trxTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: TUBUH & SAFETY ===================== -->
+    <section id="tab-body" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Check-In Nyeri HNP & Safety Gatekeeper</h2>
+          <p class="subtitle">Batas aman nyeri olahraga ≤ 3/10. Sistem otomatis mengunci latihan jika gejala memburuk.</p>
+
+          <div class="field">
+            <label for="inpPain">Skor Nyeri HNP Hari Ini <span class="val tabular" id="valPain">2 / 10</span></label>
+            <input type="range" id="inpPain" min="0" max="10" step="1" value="2" />
+          </div>
+
+          <div class="row-2 field">
+            <div>
+              <label for="inpPhase">Fase Latihan Saat Ini</label>
+              <select id="inpPhase">
+                <option value="1">Fase 1 (Minggu 1–2): Mobilisasi</option>
+                <option value="2">Fase 2 (Minggu 3–6): Stabilisasi Inti</option>
+                <option value="3">Fase 3 (Minggu 7+): Fungsional</option>
+              </select>
+            </div>
+            <div>
+              <label for="inpWeeklyLoss">Turun BB Minggu Ini (kg)</label>
+              <input type="number" id="inpWeeklyLoss" step="0.1" min="0" max="5" value="0.6" />
+            </div>
+          </div>
+
+          <label class="toggle-row">
+            <span>Nyeri / kesemutan menjalar makin ke kaki (periferalisasi)</span>
+            <input type="checkbox" id="chkRadiation" />
+          </label>
+          <label class="toggle-row">
+            <span>Sedang serangan asam urat akut</span>
+            <input type="checkbox" id="chkGoutAttack" />
+          </label>
+
+          <h3>Tanda Bahaya Medis (<em>Red Flags</em>)</h3>
+          <label class="toggle-row">
+            <span>Kelemahan mendadak pada tungkai / kaki</span>
+            <input type="checkbox" id="chkFlagWeak" />
+          </label>
+          <label class="toggle-row">
+            <span>Mati rasa area selangkangan / susah tahan BAK-BAB</span>
+            <input type="checkbox" id="chkFlagSaddle" />
+          </label>
+          <label class="toggle-row">
+            <span>Sendi bengkak hebat, merah, panas disertai demam</span>
+            <input type="checkbox" id="chkFlagJoint" />
+          </label>
+
+          <div id="safetyVerdictBox" style="margin-top:12px;"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Pelacak Hidrasi Harian (Target 2,5–3 L)</h2>
+            <p class="subtitle">Membantu membilas asam urat melalui urin. 1 gelas = 250 ml.</p>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <strong class="tabular" style="font-size:1.35rem; color:var(--primary);" id="waterText">1.500 / 2.750 ml</strong>
+              <span class="badge badge-info tabular" id="waterGlasses">6 / 11 gelas</span>
+            </div>
+            <div style="height:14px; background:#e5ede7; border-radius:999px; overflow:hidden; margin-bottom:12px;">
+              <div id="waterBar" style="height:100%; width:55%; background:#2b8cbe; transition:width 0.2s;"></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" id="btnWaterAdd">+ 1 Gelas (250 ml)</button>
+              <button class="btn btn-secondary" id="btnWaterSub">− 1 Gelas</button>
+              <button class="btn btn-secondary" id="btnWaterReset">Reset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Jadwal Mingguan Terpadu (Buku Bab 5.4)</h2>
+            <p class="subtitle">Sinergi olahraga low-impact dengan ritme batch cooking 2x/minggu.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Hari</th><th>Aktivitas</th><th>Durasi</th><th>Meal Prep</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><b>Sen</b></td><td>Jalan santai rata + peregangan</td><td>15–30 mnt</td><td>Siap dari Minggu</td></tr>
+                  <tr><td><b>Sel</b></td><td>Penguatan inti (pelvic tilt, bird-dog)</td><td>15–20 mnt</td><td>Protein cukup</td></tr>
+                  <tr><td><b>Rab</b></td><td>Jalan santai / sepeda statis / aqua</td><td>20–30 mnt</td><td><b>Prep Sesi 2 (malam)</b></td></tr>
+                  <tr><td><b>Kam</b></td><td>Cat-cow, McGill curl-up ringan</td><td>15–20 mnt</td><td>Siap dari Rabu</td></tr>
+                  <tr><td><b>Jum</b></td><td>Jalan santai / berenang santai</td><td>20–30 mnt</td><td>Menu ikan & kentang</td></tr>
+                  <tr><td><b>Sab</b></td><td>Side plank modifikasi + jalan santai</td><td>15–25 mnt</td><td>Kontrol porsi</td></tr>
+                  <tr><td><b>Min</b></td><td>Istirahat aktif & peregangan 10 mnt</td><td>10–15 mnt</td><td><b>Prep Sesi 1 (90 mnt)</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="disclaimer">
+    <strong>Catatan Medis:</strong> Aplikasi ini adalah alat bantu edukasi gizi, perencanaan masak, aktivitas fisik <em>low-impact</em>, dan pencatatan anggaran rumah tangga — bukan pengganti diagnosis, resep, atau pengawasan dokter spesialis dan fisioterapis. Angka harga bahan & anggaran bersifat ilustratif dan dapat Anda ubah sesuai harga pasar lokal.
+  </p>
+
+  <!-- Blocking Modal untuk Red Flags -->
+  <div class="modal-backdrop" id="emergencyModal">
+    <div class="modal">
+      <h2>Peringatan Tanda Bahaya Medis</h2>
+      <p id="emergencyModalMsg"></p>
+      <p style="font-size:0.8rem; color:var(--text-muted);" id="emergencyModalFlags"></p>
+      <button class="btn btn-danger" id="btnCloseModal" style="width:100%;">Saya Mengerti (Kembali untuk Periksa)</button>
+    </div>
+  </div>
+
+  <script>
+    // --- INLINE ENGINE (Self-contained: jalan di Canvas Preview, Offline, & Vercel) ---
+/**
+ * engine.js — Core Calculation & Safety Rule Engine (ES Module)
+ * Aplikasi: Meal Prep, Produktivitas Tubuh & Frugal Living (Basis Buku 2027)
+ *
+ * Kompatibel dengan: Next.js, React/Vite, Vanilla HTML (<script type="module">), & Node.js.
+ * Zero external dependencies.
+ */
+
+const BASE_CALORIE_REFERENCE = 1500;
+
+const DEFAULT_MEAL_SLOT_RATIOS = {
+  sarapan: 0.2313,
+  makan_siang: 0.338,
+  camilan_sore: 0.114,
+  makan_malam: 0.3173,
+};
+
+const RAMADAN_MEAL_SLOT_RATIOS = {
+  sahur: 0.35,
+  takjil: 0.1,
+  berbuka_utama: 0.4,
+  kudapan_tarawih: 0.15,
+};
+
+// ---------------------------------------------------------------------------
+// US-01 & US-02: Parametric Nutrition Engine & Deficit Guardrails
+// ---------------------------------------------------------------------------
+
+/**
+ * Normalisasi total proporsi slot makan agar selalu tepat 1.0 (100%).
+ * @param {Record<string, number>} ratios
+ * @returns {Record<string, number>}
+ */
+function normalizeMealSlotRatios(ratios) {
+  const total = Object.values(ratios).reduce((sum, val) => sum + Number(val || 0), 0);
+  if (total <= 0) {
+    throw new Error("Total rasio waktu makan harus > 0.");
+  }
+  const normalized = {};
+  for (const [slot, val] of Object.entries(ratios)) {
+    normalized[slot] = Number(val || 0) / total;
+  }
+  return normalized;
+}
+
+/**
+ * Hitung BMR menggunakan rumus Mifflin-St Jeor.
+ */
+function calculateBmrMifflin({ sex, weightKg, heightCm, ageYears }) {
+  const base = 10 * weightKg + 6.25 * heightCm - 5 * ageYears;
+  if (sex === "male") return base + 5;
+  if (sex === "female") return base - 161;
+  throw new Error("Parameter sex harus 'male' atau 'female'.");
+}
+
+/**
+ * Hitung TDEE, Target Kalori, Scaling Multiplier, Protein, & Breakdown Slot.
+ */
+function calculateNutritionTargets(profile) {
+  const {
+    sex = "male",
+    ageYears = 35,
+    heightCm = 170,
+    currentWeightKg = 127,
+    targetWeightKg = 85,
+    activityFactor = 1.2,
+    safeDeficitKcal = 600,
+    proteinGPerKgTarget = 1.3,
+    mealSlotRatios = DEFAULT_MEAL_SLOT_RATIOS,
+    ramadanMode = false,
+  } = profile;
+
+  if (safeDeficitKcal > 1000) {
+    throw new Error(
+      "HARD_LOCK: Defisit > 1.000 kkal/hari dilarang tanpa pengawasan medis " +
+        "(risiko ketosis, kehilangan otot inti, & lonjakan asam urat)."
+    );
+  }
+
+  const deficitWarning =
+    safeDeficitKcal > 750
+      ? "WARNING: Defisit di atas 750 kkal/hari berisiko memicu ketosis & asam urat. Konfirmasi pengguna diperlukan."
+      : null;
+
+  const bmr = calculateBmrMifflin({
+    sex,
+    weightKg: currentWeightKg,
+    heightCm,
+    ageYears,
+  });
+  const tdee = bmr * activityFactor;
+  const dailyTargetKcal = Math.round(tdee - safeDeficitKcal);
+  const scalingMultiplier = Number((dailyTargetKcal / BASE_CALORIE_REFERENCE).toFixed(4));
+
+  const ratios = normalizeMealSlotRatios(ramadanMode ? RAMADAN_MEAL_SLOT_RATIOS : mealSlotRatios);
+  const slotKcalBreakdown = {};
+  for (const [slot, ratio] of Object.entries(ratios)) {
+    slotKcalBreakdown[slot] = Math.round(dailyTargetKcal * ratio);
+  }
+
+  return {
+    bmrKcal: Number(bmr.toFixed(1)),
+    tdeeKcal: Number(tdee.toFixed(1)),
+    dailyTargetKcal,
+    scalingMultiplier,
+    deltaPctVsBase: Number(((scalingMultiplier - 1) * 100).toFixed(1)),
+    proteinTargetG: Math.round(targetWeightKg * proteinGPerKgTarget),
+    slotKcalBreakdown,
+    expectedLossKgPerWeek: Number(((safeDeficitKcal * 7) / 7700).toFixed(2)),
+    deficitWarning,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// US-03: Re-Calibration Trigger (Tiap Turun 8–10 kg)
+// ---------------------------------------------------------------------------
+
+function checkRecalibrationNeeded({
+  lastCalibratedWeightKg,
+  currentWeightKg,
+  recalibrationStepKg = 8,
+}) {
+  const lossSinceCalibrationKg = Number((lastCalibratedWeightKg - currentWeightKg).toFixed(2));
+  const recalibrationDue = lossSinceCalibrationKg >= recalibrationStepKg;
+  return {
+    lossSinceCalibrationKg,
+    recalibrationDue,
+    recommendedAction: recalibrationDue
+      ? "Hitung ulang TDEE & turunkan target ±100–150 kkal/hari"
+      : "Pertahankan target saat ini",
+  };
+}
+
+// ---------------------------------------------------------------------------
+// US-04: Safe Recipe Filtering (Gout Flare Mode)
+// ---------------------------------------------------------------------------
+
+function filterSafeRecipes(recipes, goutFlareMode = false) {
+  return recipes.filter((recipe) => {
+    if (recipe.safetyTier === "hindari") return false;
+    if (goutFlareMode && !recipe.isGoutFlareSafe) return false;
+    return true;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// US-06: Pantry Shelf-Life & Anti-Food Waste Status
+// ---------------------------------------------------------------------------
+
+function evaluatePantryStatus(expiresAtIso, nowIso = new Date().toISOString()) {
+  const expiresMs = new Date(expiresAtIso).getTime();
+  const nowMs = new Date(nowIso).getTime();
+  const remainingHours = (expiresMs - nowMs) / (1000 * 60 * 60);
+
+  if (remainingHours <= 0) return "expired";
+  if (remainingHours <= 24) return "use_first";
+  return "fresh";
+}
+
+// ---------------------------------------------------------------------------
+// US-07, US-08 & US-09: Smart Rounding Shopping List & Cost-to-Weight
+// ---------------------------------------------------------------------------
+
+/**
+ * Hitung daftar belanja teragregasi dengan pembulatan kemasan pasar (ceil)
+ * dan kalkulasi variance Rupiah integer.
+ */
+function generateSmartShoppingList({
+  exactNeededG,
+  pantryStockOffsetG = {},
+  ingredientsCatalog,
+  actualPricesOverrideIdr = {},
+}) {
+  const items = [];
+  let totalEstCostIdr = 0;
+  let totalActualCostIdr = 0;
+
+  for (const [ingredientId, exactQty] of Object.entries(exactNeededG)) {
+    const ing = ingredientsCatalog[ingredientId];
+    if (!ing) {
+      throw new Error(`Ingredient '${ingredientId}' tidak ditemukan di katalog.`);
+    }
+
+    const offsetG = pantryStockOffsetG[ingredientId] || 0;
+    const netNeededG = Math.max(0, exactQty - offsetG);
+    const marketBuyPacks = netNeededG > 0 ? Math.ceil(netNeededG / ing.packSizeG) : 0;
+    const marketBuyQtyG = marketBuyPacks * ing.packSizeG;
+
+    const estCostIdr = marketBuyPacks * ing.estPricePerPackIdr;
+    const actualUnitPrice =
+      actualPricesOverrideIdr[ingredientId] !== undefined
+        ? actualPricesOverrideIdr[ingredientId]
+        : ing.estPricePerPackIdr;
+    const actualCostIdr = marketBuyPacks * actualUnitPrice;
+
+    totalEstCostIdr += estCostIdr;
+    totalActualCostIdr += actualCostIdr;
+
+    items.push({
+      ingredientId,
+      name: ing.name,
+      exactRecipeQtyG: Number(exactQty.toFixed(1)),
+      pantryStockOffsetG: Number(offsetG.toFixed(1)),
+      netNeededQtyG: Number(netNeededG.toFixed(1)),
+      marketBuyPacks,
+      marketBuyQtyG,
+      estCostIdr,
+      actualCostIdr,
+    });
+  }
+
+  return {
+    items,
+    totalEstCostIdr,
+    totalActualCostIdr,
+    varianceIdr: totalActualCostIdr - totalEstCostIdr,
+  };
+}
+
+function calculateCostPerServingIdr(totalCostIdr, servings) {
+  if (servings <= 0) throw new Error("servings harus > 0.");
+  return Math.round(totalCostIdr / servings);
+}
+
+/**
+ * Proyeksi penghematan biaya makan bulanan seiring turunnya berat badan.
+ */
+function projectCostToWeight(baseMonthlyFoodIdrAt1500, profiles) {
+  let baselineCost = null;
+  return profiles.map(({ label, weightKg, heightCm, sex = "male", ageYears = 35 }) => {
+    const targets = calculateNutritionTargets({
+      sex,
+      ageYears,
+      heightCm,
+      currentWeightKg: weightKg,
+      targetWeightKg: 85,
       activityFactor: 1.2,
       safeDeficitKcal: 600,
     });
+    const estMonthlyFoodIdr = Math.round(baseMonthlyFoodIdrAt1500 * targets.scalingMultiplier);
+    if (baselineCost === null) baselineCost = estMonthlyFoodIdr;
 
-    document.getElementById("hasil").innerHTML = `
-      <p><b>Target Kalori:</b> ${data.dailyTargetKcal} kkal/hari (x${data.scalingMultiplier})</p>
-      <p><b>Sarapan:</b> ${data.slotKcalBreakdown.sarapan} kkal</p>
-      <p><b>Makan Siang:</b> ${data.slotKcalBreakdown.makan_siang} kkal</p>
-      <p><b>Camilan Sore:</b> ${data.slotKcalBreakdown.camilan_sore} kkal</p>
-      <p><b>Makan Malam:</b> ${data.slotKcalBreakdown.makan_malam} kkal</p>
-      <p><b>Tes Format Rupiah:</b> ${formatRupiah(1649200)}</p>
-    `;
+    return {
+      label,
+      weightKg,
+      heightCm,
+      targetKcal: targets.dailyTargetKcal,
+      multiplier: Number(targets.scalingMultiplier.toFixed(2)),
+      estMonthlyFoodIdr,
+      monthlySavingsVsStartIdr: baselineCost - estMonthlyFoodIdr,
+    };
+  });
+}
+
+/**
+ * Format angka ke Rupiah (integer) untuk tampilan UI frontend.
+ */
+function formatRupiah(amountIdr) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(Math.round(amountIdr));
+}
+
+// ---------------------------------------------------------------------------
+// US-10 & US-11: Body Safety Gatekeeper & Medical Red Flags
+// ---------------------------------------------------------------------------
+
+function evaluateSafetyAndGatekeeper(log, currentPhase = 1) {
+  const redFlags = [];
+  if (log.suddenLegWeakness) redFlags.push("sudden_leg_weakness");
+  if (log.saddleAnesthesia) redFlags.push("saddle_anesthesia");
+  if (log.jointSwellingWithFever) redFlags.push("joint_swelling_with_fever");
+  if (log.weeklyWeightLossKg > 1.5) redFlags.push("rapid_loss_gt_1_5kg_week");
+
+  if (redFlags.length > 0) {
+    return {
+      action: "pause_all_show_emergency_alert",
+      blockingModal: true,
+      recommendedPhase: currentPhase,
+      redFlags,
+      message:
+        "Tanda bahaya medis terdeteksi. Hentikan diet defisit dan olahraga mandiri, segera periksakan diri ke dokter/fasilitas kesehatan terdekat.",
+    };
+  }
+
+  if (log.goutAttack) {
+    return {
+      action: "activate_gout_flare_mode",
+      blockingModal: false,
+      recommendedPhase: 1,
+      redFlags: [],
+      message:
+        "Serangan asam urat terdeteksi. Aktifkan mode asam urat akut (putih telur, tahu kukus, susu low-fat, sup bening) & istirahatkan sendi.",
+    };
+  }
+
+  if (log.hasLegRadiation) {
+    return {
+      action: "pause_exercise_peripheralization",
+      blockingModal: false,
+      recommendedPhase: Math.max(1, currentPhase - 1),
+      redFlags: [],
+      message:
+        "Gejala periferalisasi (nyeri menjalar ke kaki) terdeteksi. Hentikan sesi olahraga hari ini dan turunkan 1 fase latihan.",
+    };
+  }
+
+  if (log.hnpPainScore > 3) {
+    return {
+      action: "downgrade_phase",
+      blockingModal: false,
+      recommendedPhase: Math.max(1, currentPhase - 1),
+      redFlags: [],
+      message: `Skor nyeri HNP (${log.hnpPainScore}/10) melebihi batas aman (≤ 3/10). Kunci latihan inti berat & fokus peregangan ringan.`,
+    };
+  }
+
+  return {
+    action: "normal_continue",
+    blockingModal: false,
+    recommendedPhase: currentPhase,
+    redFlags: [],
+    message: "Aman melanjutkan jadwal olahraga & defisit kalori hari ini.",
+  };
+}
+
+    // --- APP LOGIC ---
+
+    const STORAGE_KEY = "sehatfrugal27_state_v1";
+
+    // Katalog bahan dasar (contoh dari Bab 4 Buku 2027)
+    const INGREDIENTS_CATALOG = {
+      ayam: { name: "Dada ayam fillet tanpa kulit", packSizeG: 250, estPricePerPackIdr: 15000, baseWeeklyG: 750 },
+      ikan: { name: "Fillet ikan nila / patin / dori", packSizeG: 250, estPricePerPackIdr: 18000, baseWeeklyG: 650 },
+      telur: { name: "Telur ayam negeri (±55g/butir)", packSizeG: 500, estPricePerPackIdr: 15000, baseWeeklyG: 750 },
+      tahu: { name: "Tahu putih segar", packSizeG: 400, estPricePerPackIdr: 8000, baseWeeklyG: 800 },
+      tempe: { name: "Tempe papan sedang", packSizeG: 250, estPricePerPackIdr: 6000, baseWeeklyG: 250 },
+      beras_merah: { name: "Beras merah", packSizeG: 1000, estPricePerPackIdr: 22000, baseWeeklyG: 700 },
+      rolled_oats: { name: "Rolled oats tawar", packSizeG: 250, estPricePerPackIdr: 14000, baseWeeklyG: 250 },
+      sayur: { name: "Paket sayur rendah purin", packSizeG: 500, estPricePerPackIdr: 12000, baseWeeklyG: 1500 },
+      buah: { name: "Apel / pir / jambu biji / jeruk", packSizeG: 500, estPricePerPackIdr: 18000, baseWeeklyG: 1200 },
+    };
+
+    const RECIPES = [
+      { id: "r1", name: "Ayam Ungkep Kuning Anti-Inflamasi", safetyTier: "aman", isGoutFlareSafe: true, method: "Kukus / Air Fryer • 3 porsi" },
+      { id: "r2", name: "Pindang Patin / Nila Bening Segar", safetyTier: "aman", isGoutFlareSafe: true, method: "Rebus bening • 3 porsi" },
+      { id: "r3", name: "Sup Bening Ayam-Labu Siam-Wortel", safetyTier: "aman", isGoutFlareSafe: true, method: "Ramah malam • 3 porsi" },
+      { id: "r4", name: "Ikan Kukus Jahe Kecap Asin Tipis", safetyTier: "aman", isGoutFlareSafe: true, method: "Kukus 12–15 mnt • 3 porsi" },
+      { id: "r5", name: "Pepes Tahu Jamur Kemangi", safetyTier: "aman", isGoutFlareSafe: true, method: "Kukus tanpa minyak • 3 porsi" },
+      { id: "r6", name: "Tempe Panggang Bumbu Ketumbar", safetyTier: "aman", isGoutFlareSafe: false, method: "Air Fryer • batasi saat flare" },
+      { id: "r7", name: "Orak-Arik Tahu Telur (Sarapan)", safetyTier: "aman", isGoutFlareSafe: true, method: "Cepat 5–10 mnt" },
+      { id: "r8", name: "Sate Hati Ampela / Jeroan", safetyTier: "hindari", isGoutFlareSafe: false, method: "Pantangan tinggi purin" },
+    ];
+
+    const PREP_STEPS = [
+      { start: 0, end: 15, label: "Menit 0–15", desc: "Cuci, potong, dan tiriskan sayur keras (wortel, buncis, labu siam)." },
+      { start: 15, end: 35, label: "Menit 15–35", desc: "Masak nasi merah + kukus kentang/ubi & rebus telur untuk stok cepat." },
+      { start: 35, end: 70, label: "Menit 35–70", desc: "Marinasi & masak dada ayam bumbu kuning / ikan / tahu kukus." },
+      { start: 70, end: 90, label: "Menit 70–90", desc: "Dinginkan makanan, bagi ke wadah kaca, beri label tanggal & tata sejajar dada." },
+    ];
+
+    function defaultState() {
+      const now = new Date();
+      const plusDays = (d) => new Date(now.getTime() + d * 86400000).toISOString();
+      return {
+        profile: {
+          sex: "male",
+          ageYears: 35,
+          heightCm: 170,
+          currentWeightKg: 127,
+          lastCalibratedWeightKg: 127,
+          targetWeightKg: 85,
+          activityFactor: 1.2,
+          safeDeficitKcal: 600,
+          ramadanMode: false,
+          goutFlareMode: false,
+        },
+        pantryBatches: [
+          { id: "b1", name: "Ayam Ungkep Kuning", storage: "Chiller", servings: 3, expiresAt: plusDays(2.5) },
+          { id: "b2", name: "Pindang Nila Bening", storage: "Chiller Ikan", servings: 2, expiresAt: plusDays(0.7) },
+          { id: "b3", name: "Telur Rebus Berkulit", storage: "Chiller Telur", servings: 6, expiresAt: plusDays(4.2) },
+        ],
+        shopOffsets: { beras_merah: 300 },
+        shopPrices: {},
+        shopChecked: {},
+        baseMonthlyCostIdr: 1240000,
+        monthlyBudgetIdr: 1800000,
+        transactions: [
+          { id: "t1", date: "2027-01-01", category: "Belanja Dapur", note: "Stok batch cooking Minggu", amountIdr: 298000 },
+        ],
+        waterMl: 1500,
+        safety: {
+          hnpPainScore: 2,
+          currentPhase: 1,
+          weeklyWeightLossKg: 0.6,
+          hasLegRadiation: false,
+          goutAttack: false,
+          suddenLegWeakness: false,
+          saddleAnesthesia: false,
+          jointSwellingWithFever: false,
+        },
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...base,
+            ...parsed,
+            profile: { ...base.profile, ...(parsed.profile || {}) },
+            safety: { ...base.safety, ...(parsed.safety || {}) },
+            shopOffsets: { ...base.shopOffsets, ...(parsed.shopOffsets || {}) },
+            shopPrices: { ...base.shopPrices, ...(parsed.shopPrices || {}) },
+            shopChecked: { ...base.shopChecked, ...(parsed.shopChecked || {}) },
+          };
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const $ = (id) => document.getElementById(id);
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ------------------ RENDER TAB 1: KALKULATOR & GRAFIK ------------------
+    function getSafeCalcProfile(override = {}) {
+      const p = { ...state.profile, ...override };
+      if (p.safeDeficitKcal > 1000) p.safeDeficitKcal = 1000;
+      return p;
+    }
+
+    function renderCalc() {
+      const rawDeficit = state.profile.safeDeficitKcal;
+      $("valWeight").textContent = `${state.profile.currentWeightKg} kg`;
+      $("valHeight").textContent = `${state.profile.heightCm} cm`;
+      $("valDeficit").textContent = `${rawDeficit} kkal/hari`;
+
+      const alertBox = $("deficitAlertBox");
+      let calcResult;
+      try {
+        calcResult = calculateNutritionTargets(state.profile);
+        alertBox.innerHTML = calcResult.deficitWarning
+          ? `<div class="alert alert-warn"><strong>Peringatan Defisit:</strong> ${calcResult.deficitWarning}</div>`
+          : "";
+      } catch (err) {
+        alertBox.innerHTML = `<div class="alert alert-danger"><strong>Hard Lock Guardrail:</strong> ${err.message}</div>`;
+        calcResult = calculateNutritionTargets(getSafeCalcProfile({ safeDeficitKcal: 1000 }));
+      }
+
+      $("headerKcalBadge").textContent = `${calcResult.dailyTargetKcal.toLocaleString("id-ID")} kkal/hari (x${calcResult.scalingMultiplier.toFixed(2)})`;
+      $("kpiTargetKcal").textContent = calcResult.dailyTargetKcal.toLocaleString("id-ID");
+      $("kpiTdeeHint").textContent = `TDEE ${Math.round(calcResult.tdeeKcal).toLocaleString("id-ID")} − defisit ${Math.min(rawDeficit, 1000)}`;
+      $("kpiMultiplier").textContent = `${calcResult.scalingMultiplier.toFixed(2).replace(".", ",")}x`;
+      $("kpiDeltaPct").textContent = `${calcResult.deltaPctVsBase >= 0 ? "+" : ""}${calcResult.deltaPctVsBase.toFixed(1).replace(".", ",")}% dari 1.500 kkal`;
+      $("kpiProtein").textContent = `${calcResult.proteinTargetG} g`;
+      $("kpiWeeklyLoss").textContent = `${calcResult.expectedLossKgPerWeek.toFixed(2).replace(".", ",")} kg`;
+
+      // Recalibration check
+      const recal = checkRecalibrationNeeded({
+        lastCalibratedWeightKg: state.profile.lastCalibratedWeightKg,
+        currentWeightKg: state.profile.currentWeightKg,
+        recalibrationStepKg: 8,
+      });
+      $("recalAlertBox").innerHTML = recal.recalibrationDue
+        ? `<div class="alert alert-info"><strong>Saatnya Re-Kalibrasi!</strong> Berat badan sudah turun <b>${recal.lossSinceCalibrationKg} kg</b> dari baseline (${state.profile.lastCalibratedWeightKg} kg). ${recal.recommendedAction}.</div>`
+        : "";
+
+      renderPanelA(calcResult.dailyTargetKcal);
+      renderPanelB(calcResult);
+      renderShopping();
+      renderProjection();
+    }
+
+    function renderPanelA(currentUserKcal) {
+      const weights = [75, 85, 95, 105, 115, 127];
+      const W = 500, H = 225, padL = 48, padR = 20, padT = 18, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const xScale = (w) => padL + ((w - 75) / (127 - 75)) * plotW;
+      const yMin = 1200, yMax = 2250;
+      const yScale = (k) => padT + plotH - ((Math.max(yMin, Math.min(yMax, k)) - yMin) / (yMax - yMin)) * plotH;
+
+      const calcLine = (heightCm) =>
+        weights.map((w) => {
+          const r = calculateNutritionTargets(getSafeCalcProfile({ currentWeightKg: w, heightCm }));
+          return { w, k: r.dailyTargetKcal };
+        });
+
+      const toPath = (pts) => pts.map((pt, i) => `${i === 0 ? "M" : "L"}${xScale(pt.w).toFixed(1)},${yScale(pt.k).toFixed(1)}`).join(" ");
+
+      const l180 = calcLine(180);
+      const l170 = calcLine(170);
+      const l160 = calcLine(160);
+
+      const userX = xScale(Math.max(75, Math.min(127, state.profile.currentWeightKg)));
+      const userY = yScale(currentUserKcal);
+
+      let yTicks = "";
+      for (let k = 1400; k <= 2200; k += 200) {
+        const y = yScale(k);
+        yTicks += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e6ece6" stroke-width="1"/>`;
+        yTicks += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#5a6d61">${k.toLocaleString("id-ID")}</text>`;
+      }
+
+      const xTicks = weights.map((w) => `<text x="${xScale(w)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#5a6d61">${w}</text>`).join("");
+
+      $("chartPanelA").innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:100%; height:auto;">
+          <rect x="${padL}" y="${yScale(2100)}" width="${plotW}" height="${yScale(1800) - yScale(2100)}" fill="#e6f2fa" opacity="0.75"/>
+          <rect x="${padL}" y="${yScale(1600)}" width="${plotW}" height="${yScale(1450) - yScale(1600)}" fill="#eef1ed" opacity="0.9"/>
+          ${yTicks}
+          ${xTicks}
+          <text x="${padL + 6}" y="${yScale(2050)}" font-size="9.5" font-weight="700" fill="#1d6fa5">Zona Target Awal 127 kg (1.800–2.100)</text>
+          <text x="${padL + 6}" y="${yScale(1510)}" font-size="9" fill="#5a6d61">Acuan Dasar Buku (1.450–1.600)</text>
+          <path d="${toPath(l180)}" fill="none" stroke="#0f5c8a" stroke-width="2.5"/>
+          <path d="${toPath(l170)}" fill="none" stroke="#4da6d6" stroke-width="2.5"/>
+          <path d="${toPath(l160)}" fill="none" stroke="#8a9690" stroke-width="2"/>
+          <circle cx="${userX}" cy="${userY}" r="6" fill="#c96f28" stroke="#fff" stroke-width="2"/>
+          <text x="${Math.min(userX + 8, W - 75)}" y="${Math.max(14, userY - 8)}" font-size="10.5" font-weight="700" fill="#c96f28">${currentUserKcal.toLocaleString("id-ID")} kkal</text>
+          <text x="${W / 2}" y="${H}" text-anchor="middle" font-size="9.5" fill="#5a6d61">Berat Badan (kg)</text>
+        </svg>
+      `;
+    }
+
+    function renderPanelB(userRes) {
+      const colors = ["#d99a0e", "#0b6ea8", "#108f6e", "#b96fa3"];
+      const entries = Object.entries(userRes.slotKcalBreakdown);
+      const maxKcal = Math.max(2200, userRes.dailyTargetKcal + 100);
+
+      const userBars = entries.map(([slot, kcal], idx) => {
+        const pct = (kcal / maxKcal) * 100;
+        return `<div class="seg" style="width:${pct.toFixed(1)}%; background:${colors[idx % 4]}" title="${slot}: ${kcal} kkal">${kcal}</div>`;
+      }).join("");
+
+      const baseSlots = [
+        ["sarapan", 347],
+        ["makan_siang", 507],
+        ["camilan_sore", 171],
+        ["makan_malam", 476],
+      ];
+      const baseBars = baseSlots.map(([slot, kcal], idx) => {
+        const pct = (kcal / maxKcal) * 100;
+        return `<div class="seg" style="width:${pct.toFixed(1)}%; background:${colors[idx]}" title="${slot}: ${kcal} kkal">${kcal}</div>`;
+      }).join("");
+
+      const labelMap = {
+        sarapan: "Sarapan (07.00)",
+        makan_siang: "Makan Siang (12.30)",
+        camilan_sore: "Camilan Sore (16.00)",
+        makan_malam: "Makan Malam (18.30)",
+        sahur: "Sahur (±04.00)",
+        takjil: "Takjil (Magrib)",
+        berbuka_utama: "Berbuka Utama",
+        kudapan_tarawih: "Kudapan Tarawih",
+      };
+
+      const legendHtml = entries.map(([slot], idx) => `<span><i class="dot" style="background:${colors[idx % 4]}"></i>${labelMap[slot] || slot}</span>`).join("");
+
+      $("chartPanelB").innerHTML = `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>Profil Aktif (${state.profile.currentWeightKg} kg • ${state.profile.heightCm} cm)</span>
+            <span class="tabular">${userRes.dailyTargetKcal.toLocaleString("id-ID")} kkal</span>
+          </div>
+          <div class="stacked-bar">${userBars}</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>Acuan Dasar Buku (±1.500 kkal)</span>
+            <span class="tabular">1.500 kkal</span>
+          </div>
+          <div class="stacked-bar">${baseBars}</div>
+        </div>
+        <div class="legend">${legendHtml}</div>
+      `;
+    }
+
+    // ------------------ RENDER TAB 2: MEAL PREP & KULKAS ------------------
+    function renderRecipes() {
+      const safe = filterSafeRecipes(RECIPES, state.profile.goutFlareMode);
+      $("recipeList").innerHTML = safe.map((r) => `
+        <div class="recipe-card">
+          <h4>${r.name}</h4>
+          <p>${r.method}</p>
+          <div style="margin-top:6px;">
+            <span class="badge ${r.isGoutFlareSafe ? "badge-ok" : "badge-warn"}">
+              ${r.isGoutFlareSafe ? "Aman Gout Flare" : "Kurangi Saat Kambuh"}
+            </span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderPantry() {
+      const nowIso = new Date().toISOString();
+      const rows = state.pantryBatches.map((b, idx) => {
+        const st = evaluatePantryStatus(b.expiresAt, nowIso);
+        const badgeClass = st === "fresh" ? "badge-ok" : st === "use_first" ? "badge-warn" : "badge-danger";
+        const badgeLabel = st === "fresh" ? "Fresh" : st === "use_first" ? "Use First!" : "Expired";
+        const expDate = new Date(b.expiresAt).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+        return `
+          <tr>
+            <td><b>${b.name}</b></td>
+            <td>${b.storage}</td>
+            <td class="tabular">${b.servings} porsi</td>
+            <td>${expDate}</td>
+            <td><span class="badge ${badgeClass}">${badgeLabel}</span></td>
+            <td class="num"><button class="btn btn-secondary" style="padding:4px 8px; font-size:0.75rem;" data-del-batch="${idx}">Hapus</button></td>
+          </tr>
+        `;
+      }).join("");
+      $("pantryTableBody").innerHTML = rows || `<tr><td colspan="6" style="color:var(--text-muted); text-align:center;">Belum ada stok masakan.</td></tr>`;
+
+      document.querySelectorAll("[data-del-batch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.pantryBatches.splice(Number(btn.dataset.delBatch), 1);
+          saveState();
+          renderPantry();
+        });
+      });
+    }
+
+    // Batch Cooking Timer (90 min)
+    let timerSecondsLeft = 90 * 60;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = Math.floor(timerSecondsLeft / 60);
+      const secs = timerSecondsLeft % 60;
+      $("timerDisplay").textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const elapsedMin = 90 - timerSecondsLeft / 60;
+
+      $("prepStepsList").innerHTML = PREP_STEPS.map((s) => {
+        const active = elapsedMin >= s.start && elapsedMin < s.end;
+        return `<div class="prep-step ${active ? "active-step" : ""}"><div><b>${s.label}</b> — ${s.desc}</div></div>`;
+      }).join("");
+
+      const alert = $("timerBreakAlert");
+      if (elapsedMin > 0 && Math.floor(elapsedMin) % 20 === 0 && timerInterval) {
+        alert.innerHTML = `<div class="alert alert-warn" style="text-align:center;"><strong>Jeda Ergonomi HNP:</strong> Luruskan punggung & peregangan ringan 1–2 menit!</div>`;
+      } else {
+        alert.innerHTML = "";
+      }
+    }
+
+    $("btnTimerStart").addEventListener("click", () => {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSecondsLeft > 0) {
+          timerSecondsLeft -= 1;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }, 1000);
+      updateTimerUI();
+    });
+    $("btnTimerPause").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    });
+    $("btnTimerReset").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSecondsLeft = 90 * 60;
+      updateTimerUI();
+    });
+
+    // ------------------ RENDER TAB 3: BELANJA & FRUGAL LIVING ------------------
+    let lastShoppingTotalActual = 0;
+
+    function renderShopping() {
+      const targets = calculateNutritionTargets(getSafeCalcProfile());
+      const mult = targets.scalingMultiplier;
+
+      const exactNeededG = {};
+      for (const [id, ing] of Object.entries(INGREDIENTS_CATALOG)) {
+        exactNeededG[id] = ing.baseWeeklyG * mult;
+      }
+
+      const sl = generateSmartShoppingList({
+        exactNeededG,
+        pantryStockOffsetG: state.shopOffsets,
+        ingredientsCatalog: INGREDIENTS_CATALOG,
+        actualPricesOverrideIdr: state.shopPrices,
+      });
+
+      lastShoppingTotalActual = sl.totalActualCostIdr;
+      $("kpiShopEst").textContent = formatRupiah(sl.totalEstCostIdr);
+      $("kpiShopMultiplier").textContent = `Skala porsi x${mult.toFixed(2).replace(".", ",")}`;
+      $("kpiShopActual").textContent = formatRupiah(sl.totalActualCostIdr);
+      const varLabel = sl.varianceIdr <= 0 ? `Hemat ${formatRupiah(Math.abs(sl.varianceIdr))}` : `Lebih ${formatRupiah(sl.varianceIdr)}`;
+      $("kpiShopVariance").textContent = varLabel;
+
+      $("shoppingTableBody").innerHTML = sl.items.map((item) => {
+        const unitPrice = state.shopPrices[item.ingredientId] ?? INGREDIENTS_CATALOG[item.ingredientId].estPricePerPackIdr;
+        const checked = !!state.shopChecked[item.ingredientId];
+        return `
+          <tr>
+            <td><input type="checkbox" data-chk="${item.ingredientId}" ${checked ? "checked" : ""} /></td>
+            <td><b>${item.name}</b></td>
+            <td class="num tabular">${item.exactRecipeQtyG} g</td>
+            <td class="num"><input class="inline-input tabular" type="number" min="0" step="50" data-offset="${item.ingredientId}" value="${item.pantryStockOffsetG}" /></td>
+            <td class="num tabular"><b>${item.marketBuyPacks} pack</b> (${item.marketBuyQtyG} g)</td>
+            <td class="num"><input class="inline-input tabular" type="number" min="0" step="500" data-price="${item.ingredientId}" value="${unitPrice}" /></td>
+            <td class="num tabular">${formatRupiah(item.actualCostIdr)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-offset]").forEach((el) => {
+        el.addEventListener("change", () => {
+          state.shopOffsets[el.dataset.offset] = Math.max(0, Number(el.value || 0));
+          saveState();
+          renderShopping();
+        });
+      });
+      document.querySelectorAll("[data-price]").forEach((el) => {
+        el.addEventListener("change", () => {
+          state.shopPrices[el.dataset.price] = Math.max(0, Math.round(Number(el.value || 0)));
+          saveState();
+          renderShopping();
+        });
+      });
+      document.querySelectorAll("[data-chk]").forEach((el) => {
+        el.addEventListener("change", () => {
+          state.shopChecked[el.dataset.chk] = el.checked;
+          saveState();
+        });
+      });
+    }
+
+    function renderProjection() {
+      $("valBaseMonthly").textContent = formatRupiah(state.baseMonthlyCostIdr);
+      const rows = projectCostToWeight(state.baseMonthlyCostIdr, [
+        { label: "127 kg • 170 cm", weightKg: 127, heightCm: 170, sex: state.profile.sex, ageYears: state.profile.ageYears },
+        { label: "110 kg • 170 cm", weightKg: 110, heightCm: 170, sex: state.profile.sex, ageYears: state.profile.ageYears },
+        { label: "90 kg • 165 cm", weightKg: 90, heightCm: 165, sex: state.profile.sex, ageYears: state.profile.ageYears },
+      ]);
+
+      $("projectionTableBody").innerHTML = rows.map((r) => `
+        <tr>
+          <td><b>${r.label}</b></td>
+          <td class="num tabular">${r.targetKcal.toLocaleString("id-ID")}</td>
+          <td class="num tabular">x${r.multiplier.toFixed(2)}</td>
+          <td class="num tabular">${formatRupiah(r.estMonthlyFoodIdr)}</td>
+          <td class="num tabular" style="color:var(--ok); font-weight:700;">${r.monthlySavingsVsStartIdr > 0 ? "+" + formatRupiah(r.monthlySavingsVsStartIdr) : "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTransactions() {
+      const totalSpent = state.transactions.reduce((acc, t) => acc + t.amountIdr, 0);
+      const left = state.monthlyBudgetIdr - totalSpent;
+      $("kpiBudgetLeft").textContent = formatRupiah(left);
+      $("kpiBudgetLeft").style.color = left < 0 ? "var(--danger)" : "var(--primary)";
+      $("kpiBudgetLimit").textContent = `Terpakai ${formatRupiah(totalSpent)} / ${formatRupiah(state.monthlyBudgetIdr)}`;
+
+      $("trxTableBody").innerHTML = state.transactions.slice().reverse().map((t) => `
+        <tr>
+          <td style="white-space:nowrap;">${t.date}</td>
+          <td><b>${t.category}</b><br/><span style="font-size:0.75rem; color:var(--text-muted);">${t.note || "-"}</span></td>
+          <td class="num tabular">${formatRupiah(t.amountIdr)}</td>
+          <td class="num"><button class="btn btn-secondary" style="padding:3px 7px; font-size:0.72rem;" data-del-trx="${t.id}">×</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll("[data-del-trx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.transactions = state.transactions.filter((t) => t.id !== btn.dataset.delTrx);
+          saveState();
+          renderTransactions();
+        });
+      });
+    }
+
+    // ------------------ RENDER TAB 4: TUBUH & SAFETY ------------------
+    function renderSafety(showModalIfBlocked = false) {
+      const s = state.safety;
+      $("valPain").textContent = `${s.hnpPainScore} / 10`;
+      const res = evaluateSafetyAndGatekeeper(s, s.currentPhase);
+
+      let cls = "alert-ok";
+      if (res.blockingModal) cls = "alert-danger";
+      else if (res.action !== "normal_continue") cls = "alert-warn";
+
+      $("safetyVerdictBox").innerHTML = `
+        <div class="alert ${cls}">
+          <strong>Keputusan Sistem (${res.action}):</strong><br/>
+          ${res.message}
+          ${res.recommendedPhase !== s.currentPhase ? `<br/><em>Rekomendasi: turunkan ke Fase ${res.recommendedPhase}.</em>` : ""}
+        </div>
+      `;
+
+      if (res.blockingModal && showModalIfBlocked) {
+        $("emergencyModalMsg").textContent = res.message;
+        $("emergencyModalFlags").textContent = `Flag aktif: ${res.redFlags.join(", ")}`;
+        $("emergencyModal").classList.add("open");
+      }
+    }
+
+    function renderWater() {
+      const target = 2750;
+      const pct = Math.min(100, Math.round((state.waterMl / target) * 100));
+      $("waterText").textContent = `${state.waterMl.toLocaleString("id-ID")} / ${target.toLocaleString("id-ID")} ml`;
+      $("waterGlasses").textContent = `${Math.round(state.waterMl / 250)} / 11 gelas`;
+      $("waterBar").style.width = `${pct}%`;
+    }
+
+    // ------------------ BIND EVENTS ------------------
+    function syncInputsFromState() {
+      $("inpSex").value = state.profile.sex;
+      $("inpAge").value = state.profile.ageYears;
+      $("inpWeight").value = state.profile.currentWeightKg;
+      $("inpHeight").value = state.profile.heightCm;
+      $("inpBaseline").value = state.profile.lastCalibratedWeightKg;
+      $("inpTargetWeight").value = state.profile.targetWeightKg;
+      $("inpActivity").value = String(state.profile.activityFactor);
+      $("inpDeficit").value = state.profile.safeDeficitKcal;
+      $("chkRamadan").checked = state.profile.ramadanMode;
+      $("chkGoutFlare").checked = state.profile.goutFlareMode;
+      $("inpBaseMonthlyCost").value = state.baseMonthlyCostIdr;
+      $("inpMonthlyBudget").value = state.monthlyBudgetIdr;
+
+      $("inpPain").value = state.safety.hnpPainScore;
+      $("inpPhase").value = String(state.safety.currentPhase);
+      $("inpWeeklyLoss").value = state.safety.weeklyWeightLossKg;
+      $("chkRadiation").checked = state.safety.hasLegRadiation;
+      $("chkGoutAttack").checked = state.safety.goutAttack;
+      $("chkFlagWeak").checked = state.safety.suddenLegWeakness;
+      $("chkFlagSaddle").checked = state.safety.saddleAnesthesia;
+      $("chkFlagJoint").checked = state.safety.jointSwellingWithFever;
+    }
+
+    const bindProfile = (id, key, parser = (v) => v) => {
+      const handler = (e) => {
+        state.profile[key] = parser(e.target.type === "checkbox" ? e.target.checked : e.target.value);
+        saveState();
+        renderCalc();
+        if (key === "goutFlareMode") renderRecipes();
+      };
+      $(id).addEventListener("input", handler);
+      $(id).addEventListener("change", handler);
+    };
+
+    bindProfile("inpSex", "sex");
+    bindProfile("inpAge", "ageYears", (v) => Math.max(18, Number(v || 35)));
+    bindProfile("inpWeight", "currentWeightKg", Number);
+    bindProfile("inpHeight", "heightCm", Number);
+    bindProfile("inpBaseline", "lastCalibratedWeightKg", Number);
+    bindProfile("inpTargetWeight", "targetWeightKg", Number);
+    bindProfile("inpActivity", "activityFactor", Number);
+    bindProfile("inpDeficit", "safeDeficitKcal", Number);
+    bindProfile("chkRamadan", "ramadanMode", Boolean);
+    bindProfile("chkGoutFlare", "goutFlareMode", Boolean);
+
+    $("btnAddBatch").addEventListener("click", () => {
+      const name = $("inpBatchName").value.trim() || "Batch Masakan Sehat";
+      const type = $("inpBatchStorage").value;
+      const servings = Math.max(1, Number($("inpBatchServings").value || 3));
+      const daysMap = { chiller: ["Chiller", 3], chiller_fish: ["Chiller Ikan", 2], chiller_egg: ["Chiller Telur", 5], freezer: ["Freezer", 28] };
+      const [storage, days] = daysMap[type];
+      state.pantryBatches.push({
+        id: "b" + Date.now(),
+        name,
+        storage,
+        servings,
+        expiresAt: new Date(Date.now() + days * 86400000).toISOString(),
+      });
+      $("inpBatchName").value = "";
+      saveState();
+      renderPantry();
+    });
+
+    $("inpBaseMonthlyCost").addEventListener("input", (e) => {
+      state.baseMonthlyCostIdr = Number(e.target.value);
+      saveState();
+      renderProjection();
+    });
+
+    $("inpMonthlyBudget").addEventListener("change", (e) => {
+      state.monthlyBudgetIdr = Math.max(0, Math.round(Number(e.target.value || 0)));
+      saveState();
+      renderTransactions();
+    });
+
+    $("btnAddTrx").addEventListener("click", () => {
+      const amountIdr = Math.round(Number($("inpTrxAmount").value || 0));
+      if (amountIdr <= 0) return;
+      state.transactions.push({
+        id: "t" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        category: $("inpTrxCategory").value,
+        note: $("inpTrxNote").value.trim(),
+        amountIdr,
+      });
+      $("inpTrxAmount").value = "";
+      $("inpTrxNote").value = "";
+      saveState();
+      renderTransactions();
+    });
+
+    $("btnLogShoppingExpense").addEventListener("click", () => {
+      if (lastShoppingTotalActual <= 0) return;
+      state.transactions.push({
+        id: "t" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        category: "Belanja Dapur",
+        note: `Belanja mingguan otomatis (skala x${calculateNutritionTargets(getSafeCalcProfile()).scalingMultiplier.toFixed(2)})`,
+        amountIdr: lastShoppingTotalActual,
+      });
+      saveState();
+      renderTransactions();
+    });
+
+    const bindSafety = (id, key, parser = (v) => v, checkModal = false) => {
+      const handler = (e) => {
+        state.safety[key] = parser(e.target.type === "checkbox" ? e.target.checked : e.target.value);
+        saveState();
+        renderSafety(checkModal);
+      };
+      $(id).addEventListener("input", handler);
+      $(id).addEventListener("change", handler);
+    };
+
+    bindSafety("inpPain", "hnpPainScore", Number);
+    bindSafety("inpPhase", "currentPhase", Number);
+    bindSafety("inpWeeklyLoss", "weeklyWeightLossKg", Number, true);
+    bindSafety("chkRadiation", "hasLegRadiation", Boolean);
+    bindSafety("chkGoutAttack", "goutAttack", Boolean);
+    bindSafety("chkFlagWeak", "suddenLegWeakness", Boolean, true);
+    bindSafety("chkFlagSaddle", "saddleAnesthesia", Boolean, true);
+    bindSafety("chkFlagJoint", "jointSwellingWithFever", Boolean, true);
+
+    $("btnCloseModal").addEventListener("click", () => $("emergencyModal").classList.remove("open"));
+
+    $("btnWaterAdd").addEventListener("click", () => { state.waterMl += 250; saveState(); renderWater(); });
+    $("btnWaterSub").addEventListener("click", () => { state.waterMl = Math.max(0, state.waterMl - 250); saveState(); renderWater(); });
+    $("btnWaterReset").addEventListener("click", () => { state.waterMl = 0; saveState(); renderWater(); });
+
+    $("btnResetAll").addEventListener("click", () => {
+      state = defaultState();
+      saveState();
+      syncInputsFromState();
+      renderAll();
+    });
+
+    function renderAll() {
+      renderCalc();
+      renderRecipes();
+      renderPantry();
+      updateTimerUI();
+      renderTransactions();
+      renderSafety(false);
+      renderWater();
+    }
+
+    syncInputsFromState();
+    renderAll();
   </script>
 </body>
 </html>
+```
