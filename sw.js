@@ -1,5 +1,5 @@
 // sw.js — Cache-First Service Worker untuk Update Minim Kuota (Meal Prep 2027)
-const CACHE_NAME = 'mealprep-2027-v2.2-lite';
+const CACHE_NAME = 'mealprep-2027-v2.3-cloud';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
