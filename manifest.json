@@ -1,0 +1,24 @@
+{
+  "name": "Monitoring Meal Prep & Frugal 2027",
+  "short_name": "MealPrep 2027",
+  "description": "Aplikasi monitoring 365 hari meal prep, saraf kejepit, gula darah, asam urat & frugal living.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EEF5F3",
+  "theme_color": "#1B5E52",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%231B5E52'/%3E%3Cpath d='M96 144c30 0 54-20 54-46H42c0 26 24 46 54 46Z' fill='none' stroke='%23fff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M62 98c0-20 14-34 34-34s34 14 34 34' fill='none' stroke='%23fff' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M96 64V40' stroke='%23fff' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%231B5E52'/%3E%3Cpath d='M256 384c80 0 144-54 144-122H112c0 68 64 122 144 122Z' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M165 262c0-52 38-90 91-90s91 38 91 90' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M256 172v-64' stroke='%23fff' stroke-width='30' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
