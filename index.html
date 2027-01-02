@@ -54,6 +54,8 @@
 
   <!-- Library D3.js untuk grafik interaktif (dilengkapi fallback SVG murni jika offline) -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <!-- Library Supabase JS v2 (opsional untuk Email OTP & sinkronisasi cloud; tetap aman offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
   <!-- Gaya minimal khusus untuk scrollbar halus, safe-area WebView, slider, dan mode cetak laporan dokter -->
   <style>
@@ -347,16 +349,20 @@
           <label class="block text-xs font-semibold text-[#526360] dark:text-slate-400 mb-1" for="regPin">Buat PIN / Password (min. 4 karakter)</label>
           <input id="regPin" type="password" required minlength="4" placeholder="Contoh: 123456" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-sm shadow-sm transition">Kirim Kode Verifikasi (Simulasi OTP)</button>
-        <p class="text-[10px] text-center text-[#526360] dark:text-slate-400">Karena aplikasi berjalan lokal tanpa server, kode OTP simulasi akan tampil langsung di layar untuk verifikasi akun Anda.</p>
+        <label class="flex items-start gap-2 p-2.5 rounded-xl bg-brand-tint dark:bg-slate-800/70 border border-brand-rule/60 dark:border-slate-700 text-[11px] cursor-pointer">
+          <input id="regConsent" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-brand-teal shrink-0" />
+          <span class="text-[#526360] dark:text-slate-300 leading-snug">Saya setuju data profil &amp; log kesehatan disimpan di perangkat (dan disinkronkan ke cloud Supabase jika diaktifkan).</span>
+        </label>
+        <button id="regSubmitBtn" type="submit" class="w-full py-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-bold text-sm shadow-sm transition">Kirim Kode Verifikasi OTP</button>
+        <p id="regModeNote" class="text-[10px] text-center text-[#526360] dark:text-slate-400">Jika Supabase aktif &amp; input berupa email, OTP 6 digit dikirim sungguhan ke email Anda. Tanpa server, otomatis memakai mode simulasi lokal.</p>
       </form>
 
       <!-- Step Verifikasi OTP (Simulasi 6 Digit) -->
       <div id="otpStep" class="hidden space-y-4">
         <div class="p-3.5 rounded-2xl bg-brand-mint/80 dark:bg-emerald-950/45 border border-brand-sage/40 text-xs text-[#1F2A28] dark:text-emerald-100 space-y-1">
-          <div class="font-bold text-brand-teal dark:text-emerald-300">Kode Verifikasi Simulasi Terkirim</div>
-          <p>Untuk <strong id="otpTargetLabel">-</strong>. Masukkan kode 6 digit berikut:</p>
-          <div class="flex items-center justify-between pt-1">
+          <div id="otpBoxTitle" class="font-bold text-brand-teal dark:text-emerald-300">Kode Verifikasi Simulasi Terkirim</div>
+          <p>Untuk <strong id="otpTargetLabel">-</strong>. Masukkan kode 6 digit:</p>
+          <div id="otpSimPreviewRow" class="flex items-center justify-between pt-1">
             <span id="otpCodePreview" class="text-lg font-extrabold tracking-[0.25em] tabular-nums text-brand-teal dark:text-emerald-300">000000</span>
             <button type="button" onclick="autoFillOtp()" class="px-2.5 py-1 rounded-lg bg-brand-teal text-white text-[10px] font-bold">Isi Otomatis</button>
           </div>
@@ -900,7 +906,41 @@
      * 1. KONSTANTA & DATA LENGKAP 365 HARI DARI BUKU PANDUAN MEAL PREP 2027
      * ------------------------------------------------------------------------- */
     const STORAGE_KEY = 'meal_prep_monitor_2027_v1';
-    const APP_VERSION = '2.2-lite';
+    const APP_VERSION = '2.3-cloud';
+
+    // Konfigurasi Default Supabase (opsional — boleh diisi di sini untuk deploy Vercel/GitHub,
+    // atau diisi langsung dari menu Data -> Cloud & Sinkronisasi Supabase di dalam aplikasi)
+    const DEFAULT_SUPABASE_URL = 'https://xizrzcdvluucsbxfncme.supabase.co';
+    const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_wyKA22z3zVo1ptdA1-4nKg_sfJOPlRK';
+    let _sbClient = null;
+    let _sbClientKey = '';
+
+    function getSupabaseConfig() {
+      const c = (typeof state !== 'undefined' && state && state.cloud) ? state.cloud : {};
+      const url = (c.supabaseUrl || DEFAULT_SUPABASE_URL || '').trim();
+      const anonKey = (c.supabaseAnonKey || DEFAULT_SUPABASE_ANON_KEY || '').trim();
+      return { url, anonKey, enabled: !!(url && anonKey && /^https?:\/\//.test(url)) };
+    }
+
+    function getSupabaseClient() {
+      const cfg = getSupabaseConfig();
+      if (!cfg.enabled || !window.supabase || typeof window.supabase.createClient !== 'function') return null;
+      const cacheKey = `${cfg.url}|${cfg.anonKey}`;
+      if (_sbClient && _sbClientKey === cacheKey) return _sbClient;
+      try {
+        _sbClient = window.supabase.createClient(cfg.url, cfg.anonKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
+        _sbClientKey = cacheKey;
+        return _sbClient;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function isCloudConfigured() {
+      return getSupabaseConfig().enabled && !!getSupabaseClient();
+    }
 
     // Katalog Fokus Pemantauan Komorbiditas Obesitas (Ref: PNPK Obesitas Dewasa Kemenkes RI 2025, CDC, StatPearls)
     const OBESITY_FOCUS_CATALOG = [
@@ -4942,6 +4982,46 @@
               <p class="text-[10px] text-[#526360] dark:text-slate-400">Saat di-hosting dengan file pendamping <code>manifest.json</code> &amp; <code>sw.js</code>, aplikasi berjalan <em>cache-first</em> sehingga pembaruan hanya mengunduh file yang berubah (hemat kuota).</p>
             </div>
 
+            <!-- Panel Integrasi Cloud Supabase (Email OTP + Sync profiles & daily_logs) -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-brand-rule/60 dark:border-slate-800 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h2 class="font-extrabold text-sm sm:text-base text-brand-teal dark:text-emerald-400">Cloud &amp; Sinkronisasi Supabase</h2>
+                  <p class="text-[11px] text-[#526360] dark:text-slate-400">Opsional: aktifkan Email OTP sungguhan &amp; backup tabel <code>profiles</code> + <code>daily_logs</code>.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isCloudConfigured() ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                  ${isCloudConfigured() ? 'Terhubung' : 'Mode Lokal'}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] font-bold text-[#526360] dark:text-slate-400 mb-1" for="sbUrlInp">Supabase Project URL</label>
+                  <input id="sbUrlInp" type="url" value="${escapeHtml((state.cloud && state.cloud.supabaseUrl) || DEFAULT_SUPABASE_URL)}" placeholder="https://xxxx.supabase.co"
+                    class="w-full px-3 py-2 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-[#526360] dark:text-slate-400 mb-1" for="sbAnonInp">Supabase Anon Key (Public)</label>
+                  <input id="sbAnonInp" type="password" value="${escapeHtml((state.cloud && state.cloud.supabaseAnonKey) || DEFAULT_SUPABASE_ANON_KEY)}" placeholder="eyJhbGciOiJIUzI1NiIs..."
+                    class="w-full px-3 py-2 rounded-xl bg-brand-tint dark:bg-slate-800 border border-brand-rule/70 dark:border-slate-700 text-xs" />
+                </div>
+              </div>
+
+              <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-brand-tint dark:bg-slate-800/60 border border-brand-rule/40 dark:border-slate-700 text-[11px] cursor-pointer">
+                <span>Setuju sinkronisasi data profil &amp; log harian ke cloud milik akun saya</span>
+                <input id="sbConsentCb" type="checkbox" ${state.cloud && state.cloud.consent ? 'checked' : ''} onchange="toggleCloudConsent(this.checked)" class="w-4 h-4 accent-brand-teal shrink-0" />
+              </label>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="saveSupabaseConfig()" class="px-3.5 py-2 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-bold">Simpan Konfigurasi</button>
+                <button type="button" onclick="syncAllToSupabase()" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">↑ Sinkron ke Cloud</button>
+                <button type="button" onclick="pullAllFromSupabase()" class="px-3.5 py-2 rounded-xl bg-brand-mint dark:bg-slate-800 border border-brand-rule/60 text-brand-teal dark:text-emerald-300 text-xs font-bold">↓ Tarik dari Cloud</button>
+              </div>
+              <div class="text-[10px] text-[#526360] dark:text-slate-400" id="cloudSyncStatus">
+                ${state.cloud && state.cloud.lastSyncAt ? `Sinkron terakhir: ${escapeHtml(state.cloud.lastSyncAt)}` : 'Belum pernah sinkronisasi cloud. Jangan pernah masukkan service_role key di frontend.'}
+              </div>
+            </div>
+
             <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-brand-rule/60 dark:border-slate-800 shadow-sm flex items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="text-xs font-bold text-brand-teal dark:text-emerald-400">Status Akun &amp; Verifikasi</div>
@@ -5191,24 +5271,59 @@
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
-    function handleRegisterSubmit(e) {
+    async function handleRegisterSubmit(e) {
       e.preventDefault();
       setAuthError('');
       const name = (document.getElementById('regName').value || '').trim();
       const id = (document.getElementById('regId').value || '').trim().toLowerCase();
       const pin = (document.getElementById('regPin').value || '').trim();
+      const consent = !!(document.getElementById('regConsent') && document.getElementById('regConsent').checked);
       if (name.length < 2) return setAuthError('Nama minimal 2 karakter.');
       if (id.length < 5) return setAuthError('Masukkan email atau nomor WhatsApp yang valid.');
       if (pin.length < 4) return setAuthError('PIN / Password minimal 4 karakter.');
+      if (!consent) return setAuthError('Centang persetujuan penyimpanan data untuk melanjutkan.');
 
-      pendingAuth = { id, name, pin, otp: generateOtpCode() };
+      if (!state.cloud) state.cloud = {};
+      state.cloud.consent = consent;
+      saveState();
+
+      const useRealEmailOtp = isCloudConfigured() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id);
+      if (useRealEmailOtp) {
+        const sb = getSupabaseClient();
+        const btn = document.getElementById('regSubmitBtn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Mengirim OTP ke Email...'; }
+        const { error } = await sb.auth.signInWithOtp({
+          email: id,
+          options: { shouldCreateUser: true, data: { name } }
+        });
+        if (btn) { btn.disabled = false; btn.textContent = 'Kirim Kode Verifikasi OTP'; }
+        if (error) return setAuthError(`Gagal kirim OTP email: ${error.message}`);
+
+        pendingAuth = { id, name, pin, mode: 'supabase_email', otp: '' };
+        document.getElementById('authModeTabs').classList.add('hidden');
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+        document.getElementById('otpStep').classList.remove('hidden');
+        document.getElementById('authHeading').textContent = 'Verifikasi OTP Email';
+        document.getElementById('authSubheading').textContent = 'Cek kotak masuk / spam email Anda untuk kode 6 digit.';
+        document.getElementById('otpBoxTitle').textContent = 'OTP Email Asli Terkirim via Supabase';
+        document.getElementById('otpTargetLabel').textContent = id;
+        document.getElementById('otpSimPreviewRow').classList.add('hidden');
+        document.getElementById('otpInput').value = '';
+        showToast(`OTP 6 digit dikirim ke ${id}.`);
+        return;
+      }
+
+      pendingAuth = { id, name, pin, mode: 'local_sim', otp: generateOtpCode() };
       document.getElementById('authModeTabs').classList.add('hidden');
       document.getElementById('loginForm').classList.add('hidden');
       document.getElementById('registerForm').classList.add('hidden');
       document.getElementById('otpStep').classList.remove('hidden');
       document.getElementById('authHeading').textContent = 'Verifikasi Kode OTP';
       document.getElementById('authSubheading').textContent = 'Langkah keamanan simulasi sebelum verifikasi data tubuh.';
+      document.getElementById('otpBoxTitle').textContent = 'Kode Verifikasi Simulasi Terkirim';
       document.getElementById('otpTargetLabel').textContent = id;
+      document.getElementById('otpSimPreviewRow').classList.remove('hidden');
       document.getElementById('otpCodePreview').textContent = pendingAuth.otp;
       document.getElementById('otpInput').value = '';
       showToast(`Kode OTP simulasi: ${pendingAuth.otp}`);
@@ -5218,18 +5333,38 @@
       document.getElementById('otpInput').value = pendingAuth.otp || '';
     }
 
-    function resendOtp() {
+    async function resendOtp() {
+      if (pendingAuth.mode === 'supabase_email' && isCloudConfigured()) {
+        const sb = getSupabaseClient();
+        const { error } = await sb.auth.signInWithOtp({ email: pendingAuth.id });
+        if (error) return setAuthError(`Gagal kirim ulang OTP: ${error.message}`);
+        showToast(`Kode OTP baru dikirim ke ${pendingAuth.id}`);
+        return;
+      }
       pendingAuth.otp = generateOtpCode();
       document.getElementById('otpCodePreview').textContent = pendingAuth.otp;
       showToast(`Kode OTP baru dikirim: ${pendingAuth.otp}`);
     }
 
-    function verifyOtpSubmit() {
+    async function verifyOtpSubmit() {
       setAuthError('');
       const entered = (document.getElementById('otpInput').value || '').trim();
-      if (entered !== pendingAuth.otp) {
+      if (pendingAuth.mode === 'supabase_email' && isCloudConfigured()) {
+        if (entered.length < 6) return setAuthError('Masukkan kode OTP 6 digit dari email Anda.');
+        const sb = getSupabaseClient();
+        const { data, error } = await sb.auth.verifyOtp({
+          email: pendingAuth.id,
+          token: entered,
+          type: 'email'
+        });
+        if (error || !data || !data.user) {
+          return setAuthError(`Kode OTP tidak valid: ${error ? error.message : 'coba lagi'}`);
+        }
+        state.auth.supabaseUserId = data.user.id;
+      } else if (entered !== pendingAuth.otp) {
         return setAuthError('Kode OTP tidak cocok. Klik "Isi Otomatis" atau cek angka di kotak hijau.');
       }
+
       if (!state.auth.accounts) state.auth.accounts = {};
       state.auth.accounts[pendingAuth.id] = {
         name: pendingAuth.name,
@@ -5241,8 +5376,154 @@
       state.auth.currentIdentifier = pendingAuth.id;
       state.profile.name = pendingAuth.name;
       saveState();
+      if (pendingAuth.mode === 'supabase_email') {
+        await pullAllFromSupabase(true);
+      }
       showToast('Akun terverifikasi! Silakan cek data fisik Anda.');
       openVerifyFlow();
+    }
+
+    function saveSupabaseConfig() {
+      const url = (document.getElementById('sbUrlInp')?.value || '').trim().replace(/\/+$/, '');
+      const anonKey = (document.getElementById('sbAnonInp')?.value || '').trim();
+      if (!state.cloud) state.cloud = {};
+      state.cloud.supabaseUrl = url;
+      state.cloud.supabaseAnonKey = anonKey;
+      state.cloud.consent = !!(document.getElementById('sbConsentCb')?.checked);
+      _sbClient = null;
+      saveState();
+      showToast(isCloudConfigured() ? 'Supabase terhubung! Siap Email OTP & sync cloud.' : 'Konfigurasi disimpan (Mode Lokal aktif).');
+      renderData();
+    }
+
+    function toggleCloudConsent(checked) {
+      if (!state.cloud) state.cloud = {};
+      state.cloud.consent = !!checked;
+      saveState();
+    }
+
+    async function syncAllToSupabase() {
+      if (!isCloudConfigured()) {
+        showToast('Isi URL & Anon Key Supabase terlebih dahulu.');
+        return;
+      }
+      if (!state.cloud || !state.cloud.consent) {
+        showToast('Centang persetujuan sinkronisasi data terlebih dahulu.');
+        return;
+      }
+      const sb = getSupabaseClient();
+      const { data: sessionData } = await sb.auth.getSession();
+      const user = sessionData && sessionData.session && sessionData.session.user;
+      if (!user) {
+        showToast('Login dengan Email OTP Supabase dulu agar sinkronisasi aman (RLS).');
+        return;
+      }
+      const statusEl = document.getElementById('cloudSyncStatus');
+      if (statusEl) statusEl.textContent = 'Menyinkronkan profiles & daily_logs...';
+
+      const p = state.profile;
+      const profileRow = {
+        id: user.id,
+        email: user.email || state.auth.currentIdentifier || null,
+        name: p.name || '',
+        gender: p.gender || 'L',
+        age_years: Number(p.ageYears || 35),
+        height_cm: Number(p.heightCm || 170),
+        start_weight_kg: Number(p.startWeight || 127),
+        target_weight_kg: Number(p.targetWeight || 85),
+        activity_factor: Number(p.activityFactor || 1.2),
+        safe_deficit_kcal: Number(p.safeDeficitKcal || 600),
+        protein_g_per_kg: Number(p.proteinGPerKgTarget || 1.3),
+        target_calories: Number(p.targetCalories || 1995),
+        water_target: Number(p.waterTarget || 12),
+        focus_conditions: state.auth.focusConditions || ['hnp', 'diabetes', 'gout'],
+        consent_health_sync: true
+      };
+      const { error: pErr } = await sb.from('profiles').upsert(profileRow, { onConflict: 'id' });
+      if (pErr) {
+        showToast(`Gagal sync profil: ${pErr.message}`);
+        if (statusEl) statusEl.textContent = `Gagal: ${pErr.message}`;
+        return;
+      }
+
+      const logEntries = Object.entries(state.logs || {});
+      const logRows = logEntries.map(([logDate, l]) => ({
+        user_id: user.id,
+        log_date: logDate,
+        meals: Array.isArray(l.meals) ? l.meals : [false, false, false, false],
+        custom_meals: l.customMeals || {},
+        habits: l.habits || {},
+        water: l.water || {},
+        pain: (l.pain === null || l.pain === undefined) ? null : Number(l.pain),
+        gout_flare: !!l.goutFlare,
+        ramadan_mode: !!l.ramadanMode,
+        swapped: !!l.swapped
+      }));
+      if (logRows.length > 0) {
+        const { error: lErr } = await sb.from('daily_logs').upsert(logRows, { onConflict: 'user_id,log_date' });
+        if (lErr) {
+          showToast(`Profil tersimpan, tapi log gagal: ${lErr.message}`);
+          if (statusEl) statusEl.textContent = `Log gagal: ${lErr.message}`;
+          return;
+        }
+      }
+
+      state.cloud.lastSyncAt = new Date().toLocaleString('id-ID');
+      saveState();
+      if (statusEl) statusEl.textContent = `Sinkron terakhir: ${state.cloud.lastSyncAt} (${logRows.length} hari).`;
+      showToast(`Cloud sync selesai: profil + ${logRows.length} log harian.`);
+    }
+
+    async function pullAllFromSupabase(silent = false) {
+      if (!isCloudConfigured()) {
+        if (!silent) showToast('Supabase belum dikonfigurasi.');
+        return;
+      }
+      const sb = getSupabaseClient();
+      const { data: sessionData } = await sb.auth.getSession();
+      const user = sessionData && sessionData.session && sessionData.session.user;
+      if (!user) {
+        if (!silent) showToast('Silakan login Email OTP Supabase terlebih dahulu.');
+        return;
+      }
+      const { data: prof } = await sb.from('profiles').select('*').eq('id', user.id).maybeSingle();
+      if (prof) {
+        state.profile.name = prof.name || state.profile.name;
+        state.profile.gender = prof.gender || state.profile.gender;
+        state.profile.ageYears = Number(prof.age_years || state.profile.ageYears);
+        state.profile.heightCm = Number(prof.height_cm || state.profile.heightCm);
+        state.profile.startWeight = Number(prof.start_weight_kg || state.profile.startWeight);
+        state.profile.targetWeight = Number(prof.target_weight_kg || state.profile.targetWeight);
+        state.profile.activityFactor = Number(prof.activity_factor || state.profile.activityFactor);
+        state.profile.safeDeficitKcal = Number(prof.safe_deficit_kcal || state.profile.safeDeficitKcal);
+        state.profile.proteinGPerKgTarget = Number(prof.protein_g_per_kg || state.profile.proteinGPerKgTarget);
+        state.profile.targetCalories = Number(prof.target_calories || state.profile.targetCalories);
+        state.profile.waterTarget = Number(prof.water_target || state.profile.waterTarget);
+        if (Array.isArray(prof.focus_conditions)) state.auth.focusConditions = prof.focus_conditions;
+      }
+      const { data: logs } = await sb.from('daily_logs').select('*').eq('user_id', user.id);
+      if (Array.isArray(logs)) {
+        logs.forEach(r => {
+          state.logs[r.log_date] = {
+            ...defaultLog(),
+            meals: Array.isArray(r.meals) ? r.meals : [false, false, false, false],
+            customMeals: r.custom_meals || {},
+            habits: r.habits || defaultLog().habits,
+            water: r.water || defaultLog().water,
+            pain: r.pain,
+            goutFlare: !!r.gout_flare,
+            ramadanMode: !!r.ramadan_mode,
+            swapped: !!r.swapped
+          };
+        });
+      }
+      if (!state.cloud) state.cloud = {};
+      state.cloud.lastSyncAt = new Date().toLocaleString('id-ID');
+      saveState();
+      if (!silent) {
+        showToast(`Data ditarik dari cloud (${Array.isArray(logs) ? logs.length : 0} hari).`);
+        renderAll();
+      }
     }
 
     function handleLoginSubmit(e) {
