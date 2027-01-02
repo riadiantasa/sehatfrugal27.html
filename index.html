@@ -5378,6 +5378,13 @@
       saveState();
       if (pendingAuth.mode === 'supabase_email') {
         await pullAllFromSupabase(true);
+        if (pendingAuth.isLoginFlow) {
+          state.auth.isVerified = true;
+          saveState();
+          showToast(`Selamat datang kembali, ${state.profile.name}! Data cloud disinkronkan.`);
+          showScreen('app');
+          return;
+        }
       }
       showToast('Akun terverifikasi! Silakan cek data fisik Anda.');
       openVerifyFlow();
@@ -5526,14 +5533,39 @@
       }
     }
 
-    function handleLoginSubmit(e) {
+    async function handleLoginSubmit(e) {
       e.preventDefault();
       setAuthError('');
       const id = (document.getElementById('loginId').value || '').trim().toLowerCase();
       const pin = (document.getElementById('loginPin').value || '').trim();
+
+      // Prioritaskan login lintas perangkat via Supabase Email OTP jika aktif & input berupa email
+      if (isCloudConfigured() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) {
+        const sb = getSupabaseClient();
+        const { error } = await sb.auth.signInWithOtp({
+          email: id,
+          options: { shouldCreateUser: true }
+        });
+        if (error) return setAuthError(`Gagal kirim OTP login: ${error.message}`);
+
+        pendingAuth = { id, name: state.profile.name || id.split('@')[0], pin, mode: 'supabase_email', isLoginFlow: true, otp: '' };
+        document.getElementById('authModeTabs').classList.add('hidden');
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+        document.getElementById('otpStep').classList.remove('hidden');
+        document.getElementById('authHeading').textContent = 'Verifikasi OTP Login';
+        document.getElementById('authSubheading').textContent = 'Masukkan kode 6 digit yang dikirim ke email Anda.';
+        document.getElementById('otpBoxTitle').textContent = 'OTP Email Asli Terkirim via Supabase';
+        document.getElementById('otpTargetLabel').textContent = id;
+        document.getElementById('otpSimPreviewRow').classList.add('hidden');
+        document.getElementById('otpInput').value = '';
+        showToast(`Kode OTP login dikirim ke ${id}.`);
+        return;
+      }
+
       const acc = state.auth.accounts && state.auth.accounts[id];
       if (!acc) {
-        return setAuthError('Akun belum ditemukan di perangkat ini. Silakan pilih tab "Daftar Baru" atau gunakan "Masuk Demo Cepat".');
+        return setAuthError('Akun belum ditemukan di perangkat ini. Untuk login lintas perangkat, pastikan Supabase Anon Key sudah diisi atau gunakan tab "Daftar Baru" / "Masuk Demo Cepat".');
       }
       if (acc.pin !== pin) {
         return setAuthError('PIN / Password tidak sesuai.');
